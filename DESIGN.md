@@ -23,6 +23,7 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 ## Stumbles
 - Until he has freed the robin a stumble only slows him, and the lantern's flames are not shown.
 - From then on each stumble dims the lantern (`dark_`). Five put it out (`STUMBLES`). It is filled again when he leaves the town and when he leaves the reindeer.
+- Between her rescue and the town the robin flies down now and then with a light and rekindles one lost flame, sooner when he is nearly out (`tend`, `relit`). She never does it after the town.
 - A lost flame shows: it flares, goes out in smoke, the lantern gutters and the edges of the picture close in for a moment (`hud`, `#dim`). On the last one the edges stay dark, the flame pulses, and the words say so.
 - If it goes out he starts again from the robin, with a full lantern (`relight`).
 - The reindeer is the last safe place. He leaves her with a full lantern, and after that no flame ever comes back. If it goes out he starts again from just past her, not from the wood.
@@ -71,7 +72,7 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 - A calf is stuck in one of four snowdrifts, a different one each journey (`SPOTS`). Her mother calls from a stone wall, with bells on her collar.
 - The calf's hoofprints lead away from her mother. They come up one after another, always a few strides ahead of him, and then stay.
 - Her sledge lies broken near the fold. Once dug out she is wound up in its string of dead lights. He runs round her to unwind it (`f.wind`); one way loosens it and the other tightens it, different each journey.
-- She trails the string home. Her mother's nose lights the bulbs one by one, and they fly to his tree (`string`). It stays lit across the last field and in the room at home.
+- She trails the string home. They have a moment together first. Then the bulbs light one by one, and only then do they fly to his tree, which stays dark until they land (`string`). It stays lit across the last field and in the room at home.
 - He digs her out, then leads her back. She keeps to his light: when the flame dips she needs him close, and if he runs ahead she stops until he comes back for her.
 - Her mother has antlers because female reindeer keep theirs through winter. Her nose is red and glows a little, so she can be found in the dark.
 - The storm eases a little in the hollow, and the owls wait until he is well past it.
@@ -82,7 +83,7 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 - Effects and music are files in `audio` (`BANK`, `LOOPS`), several takes of most, never played quite the same twice (`snd.play`). Each still has its version made in code, which plays if the file has not loaded (`snd.fx`).
 - The music is orchestral, festive and driving, a little fuller and brighter for each friend helped. It gives way to the choir in the town, drops when something hunts him, and stops for the carol at home (`mix`).
 - The carol is the real tune, played on single recorded notes: music box, celesta, strings and cello. It carries on, muffled, once the door is shut.
-- On the last field a stormier piece takes over (`snd.storm`), swells towards the oak and falls away at the door. The church bell tolls behind him all the way across, one slow stroke at a time, and the wind and music dip under each.
+- On the last field the same tune comes back faster, lower and more dangerous (`snd.storm`, `music-night.mp3`, made from the journey piece), swells towards the oak and falls away at the door. The church bell tolls behind him all the way across, one slow stroke at a time, and the wind and music dip under each.
 - The clock strikes twice, softly, as he enters the square. It stays dusk until he leaves the last houses, and night falls there.
 - The houses shelter him, so the storm drops there and returns beyond the last lamp.
 - Its own obstacles, seen from mouse height: walkers' boots, dropped parcels, rolling barrels, sledges with somebody pulling them, a cat, and ice that he slides on without stumbling.
@@ -100,3 +101,14 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 
 ## His charm
 - A softer face, a busy nose, ears that flop, a shake after a stumble, and now and then a glance back to check the tree (`charm`, `habits`). All of it is in one block, so it can be taken out whole.
+
+## Testing
+- `TEST` adds a "Skip to after the town" button to the title and rest cards. It is off, and stays off in the public game.
+
+## Night, latest round
+- The darker version of the tune (`music-night.mp3`, two takes joined on the beat) starts as soon as you leave the town, hushes for the reindeer and is fullest on the last field.
+- The string of lights is painted glass in four colours (`GLASS`), so it is never mistaken for the lantern flames that count your lives. `uTree` carries its glow: at night a surface's own colour is unused, so the shader keeps coloured light there instead.
+- Set `visible` to a real `false`. three.js still draws a thing whose `visible` is `0`.
+- The calf stands on the far side of her mother (`FOLD`); nearer the presents she closes the way back to the tree.
+- Fireflies (`flies`) are only for show: pale green, off the path, thinning as the blizzard closes in.
+- The stoat has one smooth `skin` bent along a spine each frame, with the head held level.
