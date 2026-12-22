@@ -1569,9 +1569,17 @@ addEventListener('keydown',e=>{const b=e.target.closest?.('button');if(['Space',
 addEventListener('keyup',e=>{keys[e.code]=0;if(['Space','ArrowUp','KeyW'].includes(e.code))held=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;held=false});document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
 const touch={on:false,drag:false,x:0,gx:0};
-canvas.addEventListener('pointerdown',e=>{if(G.mode=='intro'){skip();return}touch.on=true;touch.drag=false;touch.sx=e.clientX;touch.sy=touch.y0=e.clientY;touch.jx=touch.jy=0;touch.gx=G.x;touch.x=G.x;touch.t=performance.now();canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!touch.on)return;const dx=e.clientX-touch.sx;if(G.mode=='clear'){const dy=e.clientY-touch.y0,q=Math.hypot(dx,dy);if(q>9)touch.drag=true;const k=Math.min(1,q/52)/(q||1);touch.jx=dx*k;touch.jy=-dy*k;return}if(Math.abs(dx)>9)touch.drag=true;{const m=1.75+(G.side?0:off(G.d));touch.x=Math.max(-m,Math.min(m,touch.gx+dx/Math.min(innerWidth,700)*5.5))}if(touch.sy-e.clientY>38){touch.sy=e.clientY;jump()}else if(e.clientY>touch.sy)touch.sy=e.clientY});
-const up=()=>{if(touch.on&&!touch.drag&&performance.now()-touch.t<320)jump();touch.on=touch.drag=false};canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',()=>{touch.on=touch.drag=false});
+// every finger is followed on its own: one steers, and any other may tap or flick to jump without disturbing it
+const fingers=new Map,steerBy=(f,drag)=>{touch.id=f.id;touch.on=true;touch.drag=drag;touch.sx=f.x;touch.y0=f.y;touch.jx=touch.jy=0;touch.gx=touch.x=G.x};
+canvas.addEventListener('pointerdown',e=>{if(G.mode=='intro'){skip();return}const f={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,fy:e.clientY,t:performance.now(),moved:false,spent:false};fingers.set(f.id,f);try{canvas.setPointerCapture(f.id)}catch{}
+ if(!touch.on)steerBy(f,false);else if(touch.drag){jump();f.spent=true}});
+canvas.addEventListener('pointermove',e=>{const f=fingers.get(e.pointerId);if(!f)return;f.x=e.clientX;f.y=e.clientY;if(Math.hypot(f.x-f.x0,f.y-f.y0)>9)f.moved=true;
+ // a thumb that starts to slide takes the steering from one that is only resting
+ if(f.id!=touch.id){if(touch.on&&!touch.drag&&!f.spent&&Math.abs(f.x-f.x0)>9)steerBy(f,true);else{if(!f.spent&&f.fy-f.y>38){f.spent=true;if(G.mode!='clear')jump()}return}}
+ if(!touch.on)return;const dx=f.x-touch.sx;if(G.mode=='clear'){const dy=f.y-touch.y0,q=Math.hypot(dx,dy);if(q>9)touch.drag=true;const k=Math.min(1,q/52)/(q||1);touch.jx=dx*k;touch.jy=-dy*k;return}
+ if(Math.abs(dx)>9)touch.drag=true;{const m=1.75+(G.side?0:off(G.d));touch.x=Math.max(-m,Math.min(m,touch.gx+dx/Math.min(innerWidth,700)*5.5))}if(f.fy-f.y>38){f.fy=f.y;f.spent=true;jump()}else if(f.y>f.fy)f.fy=f.y});
+const lift=(e,tap)=>{const f=fingers.get(e.pointerId);if(!f)return;fingers.delete(f.id);if(tap&&!f.moved&&!f.spent&&performance.now()-f.t<320)jump();if(f.id==touch.id){touch.on=touch.drag=false;touch.id=null;touch.jx=touch.jy=0;const n=[...fingers.values()].pop();if(n){n.spent=true;steerBy(n,false)}}};
+canvas.addEventListener('pointerup',e=>lift(e,true));canvas.addEventListener('pointercancel',e=>lift(e,false));addEventListener('blur',()=>{fingers.clear();touch.on=touch.drag=false;touch.id=null});
 
 /* ---------- loop, with picture size that settles to suit the machine ---------- */
 let last=0,ft=0,fn=0,tune={on:true,prev:0,q:0};
