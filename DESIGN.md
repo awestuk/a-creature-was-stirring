@@ -5,7 +5,7 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 ## Look
 - A hand-tinted plate by day, soaking into scraperboard at night. The scarf stays red throughout.
 - The opening shot lasts 14 seconds and can be skipped: him from the front, round to the storm, up over the wood to his oak on the horizon, then down into the run without a cut.
-- The oak and its lit door stand on the horizon for the whole journey.
+- The wood closes every view at the start (`deepWood`). It draws apart as he leaves it, and only then do the village and the oak with its lit door stand on the horizon.
 
 ## The journey
 - Six stretches (`LEGS`): leaving the wood, the open field, dusk, the town, night, the last field. Out in the fields, each is faster and more crowded than the one before.
@@ -35,22 +35,25 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 - He cannot lose the journey in one, but the storm keeps building while he works (`late`).
 
 ### The robin (`GLADE`, in the wood)
+- He runs for a little over half a minute before he meets her, so the steering and jumping are familiar first (`START`).
 - She is caught in brambles across the path. He stands the tree in the snow, takes hold of each of five loose ends and pulls it away, then fetches the tree.
 - A hawk circles while he works (`raid`). Its shadow slides towards him or towards the standing tree. A jump close by frightens it off, so he has to break away to guard the tree.
 - If it catches him he loses a flame. If it lifts the tree he has about three seconds to jump and pull it back, for one flame, or it drops the tree and he loses two. It never takes his last flame.
 - She shows him the right way at the forks afterwards.
 
 ### The lost vole (`SQUARE`, in the town)
-- A little vole by the big tree, whose candle has blown out. He shares his lantern flame, walks her back to the carol singers, and the carol grows fuller.
+- A little vole by the big tree, whose candle has blown out. He shares his lantern flame and walks her back to the carol singers, and the carol grows fuller.
+- The wind gets up every couple of seconds on the way, from a new direction each time (`gale`). She stops, and he has to stand between her and it or her candle goes out and he must light it again. The warning grows a little longer each time it does.
+- One steady view over the whole square, which never swings round.
 
 ## The town
 - At the end of dusk the path bends into a town lit for Christmas (`TOWN`): a street, a square with a great tree, and a clocktower with the road running under its arch.
-- The clock strikes five as he enters the square, and night falls while it strikes.
+- The clock strikes five as he enters the square. It stays dusk until he leaves the last houses, and night falls there.
 - The houses shelter him, so the storm drops there and returns beyond the last lamp.
-- Its own obstacles, seen from mouse height: walkers' boots, dropped parcels, rolling barrels, sledges, a cat, and ice that he slides on without stumbling.
+- Its own obstacles, seen from mouse height: walkers' boots, dropped parcels, rolling barrels, sledges with somebody pulling them, a cat, and ice that he slides on without stumbling.
 
 ## Snow underfoot
-- Snow is slippery: he answers the steering more slowly as it deepens (`slip`), and much more slowly on ice.
+- Snow is slippery: he slides on after every turn, further as it deepens (`slip`). Ice hardly answers at all, and spins him. There are icy patches from dusk onwards, and the frozen brook is ice all the way.
 - He leaves a trail of pawprints.
 
 ## Kindness returned
