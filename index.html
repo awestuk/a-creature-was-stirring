@@ -846,7 +846,7 @@ function hawkRaid(dt,px,pz){const g=G,r=raid;r.t+=dt;const TX=GLADE.px,TZ=-GLADE
    else{g.hold=-1;g.trip=0;g.kx=(px-GLADE.tx)*1.6;g.kz=(pz+GLADE.td)*1.6;dim(1);puff(16,1.6);snd?.fx('thump',.6,190,.5,.35,'lowpass');snd?.tone(82,.22,.25);shoo()}}}
  else if(r.ph=='seize'){r.lift=sm(0,4.2,r.t)*1.5;if(g.cp!=1&&g.cp!=2)shoo();else if(r.t>4.6){r.ph='away';r.t=0;r.msg='';r.ox=r.x;r.oz=r.z;r.lift0=r.lift;g.lost=1;g.hold=-1;snd?.cry(1);snd?.puff(300,.4,.4,'lowpass')}}
  else if(r.ph=='away'){const u=r.t;r.lift=r.lift0+.5*u+.75*u*u;r.x=r.ox-.55*u*u;r.z=r.oz-1.1*u*u;if(u>2.7&&g.lost<2){g.lost=2;planted.visible=false;prompt.s=null;ui()}}
- else if(r.ph=='flee'){r.lift=Math.max(0,r.lift0-4.5*r.t*r.t);if(r.lift0>0&&r.lift<=0){r.lift0=0;puff(14,1,'snow',TX,0,TZ+g.d);snd?.fx('thump',0.35,420,.3,.18,'lowpass')}if(r.t>1.3){r.ph=g.cp==1?'wait':'gone';r.t=0;r.gap=3+Math.random2()*1.6;r.z=cz-4;r.a=3}}
+ else if(r.ph=='flee'){r.lift=Math.max(0,r.lift0-4.5*r.t*r.t);if(r.lift0>0&&r.lift<=0){r.lift0=0;puff(14,1,'snow',TX,0,TZ+g.d);snd?.fx('thump',0.35,420,.3,.18,'lowpass')}if(r.t>1.3){r.ph=g.cp==1&&r.n<3?'wait':'gone';r.t=0;r.gap=3+Math.random2()*1.6;r.z=cz-4;r.a=3}}
  else if(r.ph=='leave'&&r.t>2.4)r.ph='gone';
  if(g.act&&busy){g.act=0;g.hold=-1;hop();const d=Math.hypot(r.x-px,r.z-pz);if(d<2.1&&(r.ph=='seize'||r.t/r.len>.28)){if(r.ph=='seize')dim(1);g.squash=0;shoo()}}
  // where it is, and its shadow

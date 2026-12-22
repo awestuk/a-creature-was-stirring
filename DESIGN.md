@@ -55,7 +55,7 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 ### The robin (`GLADE`, in the wood)
 - He runs for a little over half a minute before he meets her, so the steering and jumping are familiar first (`START`).
 - She is caught in brambles across the path. He stands the tree in the snow, takes hold of each of five loose ends and pulls it away, then fetches the tree.
-- A hawk circles while he works (`raid`). Its shadow slides towards him or towards the standing tree. A jump close by frightens it off, so he has to break away to guard the tree.
+- A hawk circles while he works (`raid`). Its shadow slides towards him or towards the standing tree. A jump close by frightens it off, so he has to break away to guard the tree. It comes three times, then gives up.
 - If it catches him he is knocked back and loses his hold. If it lifts the tree there are about three and a half seconds to jump and pull it back. After that it flies off with it, and the journey starts again from the wood.
 - She shows him the right way at the forks afterwards.
 
