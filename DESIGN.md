@@ -91,4 +91,4 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 
 ## Counting journeys
 - Two anonymous counts, `set-off` and `reached-home` (`tally`), sent to GoatCounter from the live page only. No cookies and no player details in what the game sends. Going back to a checkpoint is not a new journey.
-- Off until `COUNT` holds a GoatCounter site code.
+- `COUNT` holds the GoatCounter site code. Empty it to switch counting off.

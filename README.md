@@ -33,6 +33,10 @@ By day a stumble only slows him down. Once night falls, his lantern lasts five. 
 
 The game is in [`index.html`](index.html): the models, drawing style and animation are all generated in code, with no image files in the game itself and no build step. The music and most of the sound effects are in [`audio`](audio), and were made with ElevenLabs. If a sound does not load, a simpler one made in code plays instead. `preview.jpg` is only the picture shown when the page is shared. [`DESIGN.md`](DESIGN.md) records how the game is meant to work and which numbers to change.
 
+## Counting
+
+The live page counts how many journeys are begun and how many reach home, using [GoatCounter](https://www.goatcounter.com). It sets no cookies. Copies hosted anywhere else send nothing.
+
 ## License
 
 [MIT](LICENSE) for the code. The files in `audio` were generated with [ElevenLabs](https://elevenlabs.io) for this game and are not covered by the MIT license; their use is subject to ElevenLabs' terms. The game loads [three.js](https://threejs.org) (MIT) and the Old Standard TT typeface (SIL Open Font License). The closing tune is the opening line of Gustav Holst's 1906 setting of "In the Bleak Midwinter". The carol in the town square is the traditional "God Rest Ye Merry, Gentlemen".

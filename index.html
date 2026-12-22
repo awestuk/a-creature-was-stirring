@@ -1297,7 +1297,7 @@ function start(at=START,side=0){kind.forEach((_,i)=>kind[i]=Math.random2()<.5?-1
 // carry on from exactly where he stopped, with the ground just ahead cleared
 // two anonymous counts, journeys begun and journeys finished: no cookies, nothing about the player.
 // COUNT is a GoatCounter site code. While it is empty nothing is sent, and only the live page ever counts.
-const COUNT='',COUNTED='awestuk.github.io';
+const COUNT='awestuk',COUNTED='awestuk.github.io';
 function tally(p){if(COUNT&&location.hostname==COUNTED)fetch(`https://${COUNT}.goatcounter.com/count?p=${p}&t=${p}&e=true&rnd=${Math.random().toString(36).slice(2,8)}`,{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})}
 function begin(){tally('set-off');start();if(calm)return;Object.assign(G,{mode:'intro',v:0,ph:.6});ui()}
 function relight(){if(G.helped3){start(FOLD.pd+1);G.leg=4;say('A fresh light. Try again.',3);return}if(hunt.now){hunt.now.done=1;hunt.now=null}for(const h of HUNTS)if(h.at>G.d-1&&h.at-G.d<14)h.done=1;for(const q of BROOKS)if(G.d>q.a-3)q.done=1;for(const o of course)if(o.d>G.d-2&&o.d<G.d+11)o.gone=1;Object.assign(G,{mode:'run',vx:0,y:0,vy:0,v:1,left:STUMBLES,trip:9,safe:2.2,buf:0,gust:0,gt:0,gustAt:6,endT:0,pace:0});bot=false;paused=false;audio();snd?.fx('match',0.4,1800,.12,.3);ui()}
