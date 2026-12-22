@@ -12,6 +12,9 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 - `fury(d)` is the one curve behind the weather. It rises from a breeze through driving rain and sleet to a blizzard, peaks on the last field, and drops only among the houses and in the lee of the oak. Wind, sound, visibility, lantern flicker and gust strength all follow it.
 - He speeds up over 30 seconds of clean running, by up to 36% (`QUICKEST`, `STRIDE`; the earlier stretches start quicker and gain less, set by `q` in `LEGS`). A stumble resets it.
 
+## Things in the way
+- The wood brings its own in a few at a time (`WOOD`): twigs and stones first, then toadstools and pine cones, then roots and a hedgehog, and last the tree stumps. A cone falls from the trees ahead with its shadow already on the snow, and the hedgehog trundles slowly across. Stumps have to be passed; the rest can be jumped.
+
 ## Stumbles
 - Until he leaves the town a stumble only slows him, and the lantern's flames are not shown.
 - From nightfall each stumble dims the lantern. Five put it out (`STUMBLES`).
@@ -50,7 +53,10 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 ### The lost vole (`SQUARE`, in the town)
 - A little vole by the big tree, whose candle has blown out. He shares his lantern flame and walks her back to the carol singers, and the carol grows fuller.
 - The wind gets up about twice on the way, from a new direction each time (`gale`). She stops, and he has to stand between her and it or her candle goes out and he must light it again. The warning grows a little longer each time it does.
-- One steady view over the whole square, which never swings round.
+- While the choir sings, somebody makes off with the tree (`thief`). A trail of needles leads from where it stood to one of four hiding places (`HIDES`), and its tip shivers behind them.
+- He bolts once when found, and can be headed off. The second time he is out of breath, so the hunt always ends.
+- He is a rat who only wanted a tree for his own house. He is given a branch, and the tree goes home.
+- One steady view over the whole square, which never swings round. It comes down close only when the two of them meet.
 
 ### The lost reindeer (`FOLD`, in the night field)
 - A calf is stuck in one of four snowdrifts, a different one each journey (`SPOTS`). Her mother calls from a stone wall, with bells on her collar.
@@ -72,6 +78,3 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 
 ## Kindness returned
 - On the last field two voles wait with lanterns. They light his way, but give back no flames.
-
-## Next
-- Perhaps a third kindness in the night fields: a lost lamb led back to its wall.

@@ -1,12 +1,16 @@
 # A Creature Was Stirring
 
+**[Play it here](https://awestuk.github.io/a-creature-was-stirring/)**
+
+![A field mouse in a red scarf carries a little fir tree through a town lit for Christmas, past a large grey cat, towards a clocktower.](preview.jpg)
+
 A small 3D Christmas game for the browser. A field mouse in a red scarf has found the right tree, and now he has to carry it home across the winter fields before the light goes.
 
 It is drawn like an old book illustration: a hand-tinted plate by day, soaking into lantern-lit scraperboard at night. A journey takes about four minutes, through a wood, a lamplit town and open fields, and the weather gets worse nearly all the way.
 
 ## Play
 
-Serve the folder and open it in a browser with WebGL 2:
+Play it at <https://awestuk.github.io/a-creature-was-stirring/>. To run it yourself, serve the folder and open it in a browser with WebGL 2:
 
 ```bash
 python3 -m http.server 8000
@@ -21,13 +25,13 @@ Then go to <http://localhost:8000>. It needs an internet connection, because thr
 | Pause | P or Esc | Pause button |
 | Sound | M | Sound button |
 
-In a clearing he stops and can walk in any direction: arrows, WASD or drag to walk, Space or a tap to take hold of something, or to jump when there is nothing in reach. If the hawk comes, jump close to it to frighten it off. Out in the dark, follow what your lantern shows you.
+In a clearing he stops and can walk in any direction: arrows, WASD or drag to walk, Space or a tap to take hold of something, or to jump when there is nothing in reach. If the hawk comes, jump close to it to frighten it off. In the town, watch your tree. Out in the dark, follow what your lantern shows you.
 
 By day a stumble only slows him down. Once night falls, his lantern lasts five. If a hawk or an owl comes, get under cover, or jump and jump again in the air to startle it when there is none. Where the path divides, choose a way, or the wind will choose for you.
 
 ## How it is made
 
-Everything is in [`index.html`](index.html): the models, drawing style, animation and sound are all generated in code, with no image or audio files and no build step. [`DESIGN.md`](DESIGN.md) records how the game is meant to work and which numbers to change.
+Everything is in [`index.html`](index.html): the models, drawing style, animation and sound are all generated in code, with no audio files, no image files in the game itself and no build step. `preview.jpg` is only the picture shown when the page is shared. [`DESIGN.md`](DESIGN.md) records how the game is meant to work and which numbers to change.
 
 ## License
 
