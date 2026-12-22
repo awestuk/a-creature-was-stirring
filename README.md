@@ -27,7 +27,7 @@ Then go to <http://localhost:8000>. It needs an internet connection, because thr
 
 In a clearing he stops and can walk in any direction: arrows, WASD or drag to walk, Space or a tap to take hold of something, or to jump when there is nothing in reach. If the hawk comes, jump close to it to frighten it off. If it flies away with your tree, you start again. Out in the dark, follow what your lantern shows you.
 
-By day a stumble only slows him down. Once night falls, his lantern lasts five. If a hawk or an owl comes, get under cover, or jump and jump again in the air to startle it when there is none. If a fox is in the long grass, keep to the other side of the path. Cross the brooks on the stones. Where the path divides, choose a way, or the wind will choose for you.
+In the wood a stumble only slows him down. After the first clearing his lantern lasts five, and if it goes out you go back to the last great kindness you did. If a hawk or an owl comes, get under cover, or jump and jump again in the air to startle it when there is none. Cross the brooks on the stones. Where the path divides, choose a way, or the wind will choose for you.
 
 ## How it is made
 
@@ -39,4 +39,4 @@ The live page counts how many journeys are begun and how many reach home, using 
 
 ## License
 
-[MIT](LICENSE) for the code. The files in `audio` were generated with [ElevenLabs](https://elevenlabs.io) for this game and are not covered by the MIT license; their use is subject to ElevenLabs' terms. The game loads [three.js](https://threejs.org) (MIT) and the Old Standard TT typeface (SIL Open Font License). The closing tune is the opening line of Gustav Holst's 1906 setting of "In the Bleak Midwinter". The carol in the town square is the traditional "God Rest Ye Merry, Gentlemen".
+[MIT](LICENSE) for the code. The files in `audio` were generated with [ElevenLabs](https://elevenlabs.io) for this game and are not covered by the MIT license; their use is subject to ElevenLabs' terms. The game loads [three.js](https://threejs.org) (MIT) and the Old Standard TT typeface (SIL Open Font License). The closing tune is the opening of Gustav Holst's 1906 setting of "In the Bleak Midwinter". The carol in the town square is the traditional "God Rest Ye Merry, Gentlemen".
