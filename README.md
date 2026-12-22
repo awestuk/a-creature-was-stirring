@@ -2,7 +2,7 @@
 
 A small 3D Christmas game for the browser. A field mouse in a red scarf has found the right tree, and now he has to carry it home across the winter fields before the light goes.
 
-It is drawn like an old book illustration: a hand-tinted plate by day, soaking into lantern-lit scraperboard at night. A journey takes about three minutes, and the weather gets worse all the way.
+It is drawn like an old book illustration: a hand-tinted plate by day, soaking into lantern-lit scraperboard at night. A journey takes about four minutes, through a wood, a lamplit town and open fields, and the weather gets worse nearly all the way.
 
 ## Play
 
@@ -21,6 +21,8 @@ Then go to <http://localhost:8000>. It needs an internet connection, because thr
 | Pause | P or Esc | Pause button |
 | Sound | M | Sound button |
 
+In a clearing he stops and can walk in any direction: arrows, WASD or drag to walk, Space or a tap to take hold of something, or to jump when there is nothing in reach. If the hawk comes, jump close to it to frighten it off.
+
 His lantern lasts five stumbles. Where the path divides, choose a way, or the wind will choose for you.
 
 ## How it is made
@@ -29,4 +31,4 @@ Everything is in [`index.html`](index.html): the models, drawing style, animatio
 
 ## License
 
-[MIT](LICENSE). The game loads [three.js](https://threejs.org) (MIT) and the Old Standard TT typeface (SIL Open Font License). The closing tune is the opening line of Gustav Holst's 1906 setting of "In the Bleak Midwinter".
+[MIT](LICENSE). The game loads [three.js](https://threejs.org) (MIT) and the Old Standard TT typeface (SIL Open Font License). The closing tune is the opening line of Gustav Holst's 1906 setting of "In the Bleak Midwinter". The carol in the town square is the traditional "God Rest Ye Merry, Gentlemen".

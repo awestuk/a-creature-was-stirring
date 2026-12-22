@@ -1,6 +1,6 @@
 # Design notes
 
-A field mouse carries a small fir home across winter fields. Earnest, natural and warm; not silly or cloying. About three minutes, always running forward, seen from behind.
+A field mouse carries a small fir home across winter fields. Earnest, natural and warm; not silly or cloying. About four minutes, always running forward, seen from behind.
 
 ## Look
 - A hand-tinted plate by day, soaking into scraperboard at night. The scarf stays red throughout.
@@ -8,8 +8,8 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 - The oak and its lit door stand on the horizon for the whole journey.
 
 ## The journey
-- Five stretches (`LEGS`): leaving the wood, the open field, dusk, night, the last field. Each is faster and more crowded than the one before.
-- `fury(d)` is the one curve behind the weather. It rises from a breeze through driving rain and sleet to a blizzard, peaks on the last field, and drops only in the lee of the oak. Wind, sound, visibility, lantern flicker and gust strength all follow it.
+- Six stretches (`LEGS`): leaving the wood, the open field, dusk, the town, night, the last field. Out in the fields, each is faster and more crowded than the one before.
+- `fury(d)` is the one curve behind the weather. It rises from a breeze through driving rain and sleet to a blizzard, peaks on the last field, and drops only among the houses and in the lee of the oak. Wind, sound, visibility, lantern flicker and gust strength all follow it.
 - He speeds up over 30 seconds of clean running, by up to 36% (`QUICKEST`, `STRIDE`). A stumble resets it.
 
 ## Stumbles
@@ -19,7 +19,7 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 - Brambles count as stumbles. Blown leaves only bat at him.
 
 ## Forks
-- Three (`FORKS`), in the open field, at dusk and at night. The right way is drawn at random each journey and is not marked, but the robin perches on that side.
+- Three (`FORKS`), in the open field, at dusk and at night. The right way is drawn at random each journey and is not marked, but the robin he freed perches on that side.
 - With no steering he is blown down the wrong way, which has about double the obstacles and more frequent gusts.
 - Hazel tunnel or open furrows; frozen brook or sheep behind a wall; fir spinney or shepherd's hut.
 
@@ -29,3 +29,32 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 
 ## Home
 - A furnished room seen through the open door, with three mice waiting. He goes in, the tree comes off his back and is lit, and the carol plays. There is no score.
+
+## Clearings
+- The run is always forwards. At a clearing he has to stop: the camera swings round to the side and he can walk freely in any direction. Clearings cannot be skipped.
+- He cannot lose the journey in one, but the storm keeps building while he works (`late`).
+
+### The robin (`GLADE`, in the wood)
+- She is caught in brambles across the path. He stands the tree in the snow, takes hold of each of five loose ends and pulls it away, then fetches the tree.
+- A hawk circles while he works (`raid`). Its shadow slides towards him or towards the standing tree. A jump close by frightens it off, so he has to break away to guard the tree.
+- If it catches him he loses a flame. If it lifts the tree he has about three seconds to jump and pull it back, for one flame, or it drops the tree and he loses two. It never takes his last flame.
+- She shows him the right way at the forks afterwards.
+
+### The lost vole (`SQUARE`, in the town)
+- A little vole by the big tree, whose candle has blown out. He shares his lantern flame, walks her back to the carol singers, and the carol grows fuller.
+
+## The town
+- At the end of dusk the path bends into a town lit for Christmas (`TOWN`): a street, a square with a great tree, and a clocktower with the road running under its arch.
+- The clock strikes five as he enters the square, and night falls while it strikes.
+- The houses shelter him, so the storm drops there and returns beyond the last lamp.
+- Its own obstacles, seen from mouse height: walkers' boots, dropped parcels, rolling barrels, sledges, a cat, and ice that he slides on without stumbling.
+
+## Snow underfoot
+- Snow is slippery: he answers the steering more slowly as it deepens (`slip`), and much more slowly on ice.
+- He leaves a trail of pawprints.
+
+## Kindness returned
+- On the last field two voles wait with lanterns. Each gives him back one flame.
+
+## Next
+- Perhaps a third kindness in the night fields: a lost lamb led back to its wall.
