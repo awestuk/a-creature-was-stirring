@@ -14,7 +14,11 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 
 ## Things in the way
 - The wood brings its own in a few at a time (`WOOD`): twigs and stones first, then toadstools and pine cones, then roots and a hedgehog, and last the tree stumps. A cone falls from the trees ahead with its shadow already on the snow, and the hedgehog trundles slowly across. Stumps have to be passed; the rest can be jumped.
-- Falling things and the hedgehog carry on all the way. Cones drop from bare trees leaning over the open field and dusk; after that it is icicles (`ICICLES`), from the strings of lights in the town and from frozen boughs at night. An icicle shivers, lets go and sticks in the ground where it lands.
+- Falling things carry on nearly all the way, except in the open country. After the town it is icicles (`ICICLES`), from the strings of lights and from frozen boughs at night. An icicle shivers, lets go and sticks in the ground where it lands.
+- The open country between the clearing and the town has its own things (`wild` keeps their ground clear of everything else): a brook to cross on stepping stones, and later a half-frozen one with a stone gone (`BROOKS`, one soaking each at most); three sheep ambling across, always with room behind them (`EWES`); moles that heave up the path ahead; and a fox (`FOX`, `prowl`).
+- The fox paces him in the long grass on one side, crouches, and springs as far as the middle of the path. Three springs, changing sides each time. The far side is always safe, and the words say which side he is on.
+- The hedgehog has snow on his back once it starts to settle. When it is properly down he is asleep, and a white stoat with a dark tail tip runs there instead.
+- The wood's frost stays on the ground until the real snow comes.
 
 ## Stumbles
 - Until he leaves the town a stumble only slows him, and the lantern's flames are not shown.
@@ -35,7 +39,7 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 - On open ground a second jump in mid-air startles it away. Sidestepping once it commits works everywhere, and on open ground it commits sooner to leave time.
 
 ## Home
-- A furnished room seen through the open door, with three mice waiting. He goes in, the tree comes off his back and is lit, and the carol plays. The last words are "Home. Merry Christmas". There is no score.
+- A furnished room seen through the open door, with three mice waiting. He goes in, the tree comes off his back and is lit, and the carol plays. The candles and the hearth warm the room (`uCosy`), the little ones chase each other about in front of him, and his lantern goes out. After a good look the view draws back into the snow and the door swings shut (`home.door`), with "Merry Christmas" lettered on it. There is no score.
 
 ## Words
 - Captions and cards speak to the player as "you". The robin and the vole are "she".
@@ -56,6 +60,8 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 - The wind gets up about twice on the way, from a new direction each time (`gale`). She stops, and he has to stand between her and it or her candle goes out and he must light it again. The warning grows a little longer each time it does.
 - While the choir sings, somebody makes off with the tree (`thief`). A trail of needles leads from where it stood to one of four hiding places (`HIDES`), and its tip shivers behind them.
 - He bolts once when found, and can be headed off. The second time he is out of breath, so the hunt always ends.
+- First the words are only "Fetch the tree." The view moves to where it stood, and only then does he learn it is gone.
+- The thief dashes through two or three places before he hides, zigzagging and changing his mind (`bolt`, `scurry`). The view follows him, so he is never out of the picture.
 - He is a rat who only wanted a tree for his own house. He is given a branch, and the tree goes home.
 - One steady view over the whole square, which never swings round. It comes down close only when the two of them meet.
 
@@ -68,7 +74,10 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 
 ## The town
 - At the end of dusk the path bends into a town lit for Christmas (`TOWN`): a street, a square with a great tree, and a clocktower with the road running under its arch.
-- The church tolls three slow strokes every so often on the way. It grows louder towards the town, fades behind him, and the storm swallows it on the last field (`toll`). Wind and choir dip under each stroke.
+- The church tolls three slow strokes every so often on the way. It grows louder towards the town, fades behind him (`toll`). Wind and choir dip under each stroke.
+- Effects and music are files in `audio` (`BANK`, `LOOPS`), several takes of most, never played quite the same twice (`snd.play`). Each still has its version made in code, which plays if the file has not loaded (`snd.fx`).
+- The music is quiet and heard as if from another room, a little louder and clearer for each friend helped. It gives way to the choir in the town, drops when something hunts him, and stops for the carol at home (`mix`). Three pieces were made: a music box, a parlour piano and a fireside guitar. `#parlour` or `#fireside` on the address plays the others.
+- On the last field a stormier piece takes over (`snd.storm`), swells towards the oak and falls away at the door. The church bell tolls behind him all the way across, one slow stroke at a time, and the wind and music dip under each.
 - The clock strikes five as he enters the square. It stays dusk until he leaves the last houses, and night falls there.
 - The houses shelter him, so the storm drops there and returns beyond the last lamp.
 - Its own obstacles, seen from mouse height: walkers' boots, dropped parcels, rolling barrels, sledges with somebody pulling them, a cat, and ice that he slides on without stumbling.
@@ -79,3 +88,7 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 
 ## Kindness returned
 - On the last field two voles wait with lanterns. They light his way, but give back no flames.
+
+## Counting journeys
+- Two anonymous counts, `set-off` and `reached-home` (`tally`), sent to GoatCounter from the live page only. No cookies and no player details in what the game sends. Going back to a checkpoint is not a new journey.
+- Off until `COUNT` holds a GoatCounter site code.
