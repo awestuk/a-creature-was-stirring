@@ -1345,7 +1345,7 @@ function prowl(dt){const g=G,p=prowl,thin=innerWidth<innerHeight;
  if(!any)p.on=0}
 
 /* ---------- sound: recorded-style effects and music from audio/, over a bed made here, which also stands in for anything that has not loaded ---------- */
-const BANK={bell:1,hawk:3,hawkfar:1,owl:2,robin:3,doe:2,calf:2,jingle:2,thump:2,splash:2,crack:2,iceland:2,cone:2,wings:2,rustle:3,squeak:2,hiss:2,yowl:1,match:2,thunder:1,step:4,dig:3,snap:2,ewe:2,yip:1,mole:2,homecarol:1},LOOPS={hearth:10.4,brook:12.4,wind:18.4,rain:13.4,howl:18.4};   // how many takes of each effect; how long each loop runs, in seconds
+const BANK={bell:1,hawk:3,hawkfar:1,owl:2,robin:3,doe:2,calf:2,jingle:2,thump:2,splash:2,crack:2,iceland:2,cone:2,wings:2,rustle:3,squeak:2,hiss:2,yowl:1,match:2,thunder:1,step:4,dig:3,snap:2,ewe:2,yip:1,mole:2,gathering:1},LOOPS={hearth:10.4,brook:12.4,wind:18.4,rain:13.4,howl:18.4};   // how many takes of each effect; how long each loop runs, in seconds
 const GODREST=(a=>[...a,...a,[71,1],[72,1],[69,1],[71,1],[72,1],[74,1],[76,1],[71,1],[69,1],[67,1],[64,1],[66,1],[67,1],[69,3],[67,1],[69,1],[71,2],[72,1],[71,1],[71,1],[69,1],[67,1],[66,1],[64,4]])([[64,1],[64,1],[71,1],[71,1],[69,1],[67,1],[66,1],[64,1],[62,1],[64,1],[66,1],[67,1],[69,1],[71,3]]);
 let AC=null,snd=null,muted=false;
 function audio(){if(AC){AC.resume();return}try{AC=new(window.AudioContext||webkitAudioContext)}catch{return}
@@ -1378,7 +1378,7 @@ function audio(){if(AC){AC.resume();return}try{AC=new(window.AudioContext||webki
    for(const[m,a]of v)for(const dt_ of[-5,6]){const o=AC.createOscillator(),e=AC.createGain(),t=c.next;o.type='sawtooth';o.frequency.value=440*2**((m-69)/12);o.detune.value=dt_;e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(.055*a,t+.07);e.gain.setValueAtTime(.055*a,t+L*.75);e.gain.linearRampToValueAtTime(.0001,t+L*1.02);o.connect(e).connect(c.in);o.start(t);o.stop(t+L*1.05)}
    c.next+=L},
   // first line of "In the Bleak Midwinter" (Holst, 1906), as a music box
-  carol(){const q=snd.s.homecarol?.[0];if(q){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),k=AC.createGain();s.buffer=q;f.type='lowpass';f.frequency.value=12000;k.gain.value=.95;s.connect(f).connect(k).connect(out);s.start();snd.cs={s,f:f.frequency,k:k.gain};s.onended=()=>snd.cs=null;return}const b=.62;let t=0;for(const[n,l]of[[69,1.5],[70,.5],[72,1],[69,1],[67,2],[65,2],[67,1.5],[69,.5],[67,1],[62,1],[67,4]]){const f=440*2**((n+12-69)/12);snd.tone(f,.1,2.2,t*b);snd.tone(f*3,.018,.7,t*b);t+=l}}}
+  carol(){const q=snd.s.gathering?.[0];if(q){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),k=AC.createGain();s.buffer=q;f.type='lowpass';f.frequency.value=12000;k.gain.value=.95;s.connect(f).connect(k).connect(out);s.start();snd.cs={s,f:f.frequency,k:k.gain};s.onended=()=>snd.cs=null;return}const b=.62;let t=0;for(const[n,l]of[[69,1.5],[70,.5],[72,1],[69,1],[67,2],[65,2],[67,1.5],[69,.5],[67,1],[62,1],[67,4]]){const f=440*2**((n+12-69)/12);snd.tone(f,.1,2.2,t*b);snd.tone(f*3,.018,.7,t*b);t+=l}}}
  // one take of an effect, never quite the same twice; false if it has not loaded, so the made-up version can play
  snd.play=(n,v=.4,o={})=>{const l=snd.s[n];if(!l)return false;const s=AC.createBufferSource(),g=AC.createGain();let e=s;s.buffer=l[Math.floor(Math.random2()*l.length)];s.playbackRate.value=(o.r||1)*(1+(Math.random2()-.5)*(o.w??.1));g.gain.value=v;
   if(o.lp){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp;e=e.connect(f)}e=e.connect(g);if(o.pan){const p=AC.createStereoPanner();p.pan.value=o.pan;e=e.connect(p)}e.connect(out);s.start(AC.currentTime+(o.at||0));return true};
@@ -1401,7 +1401,7 @@ function mix(F,hw,rain,d){const g=G,n=AC.currentTime,L=snd.lp,m=snd.music,to=(p,
  const st=snd.storm,wild_=['run','home','clear','out'].includes(g.mode)&&g.helped2?(g.nt||0)*(1-sm(END-20,END-8,d)):0;
  if(st){if(wild_>0&&!st.on){st.on=1;if(d<L3+30&&!g.helped3)st.el.currentTime=0;st.el.play().catch(()=>{})}else if(!wild_&&st.on&&st.g.value<.004){st.on=0;st.el.pause()}to(st.g,wild_*(g.mode=='out'?.14:g.mode=='clear'?.24:.58+.1*sm(L3,L3+120,d)+.24*sm(L4,END-40,d)),g.mode=='clear'?1.4:.7)}
  if(snd.cs){to(snd.cs.f,g.mode=='done'?lerp(12000,1500,(g.shut||0)*(1-sm(17,24,g.endT))):12000,.3);if(g.mode!='done'&&g.mode!='home'){to(snd.cs.k,0,.25);snd.cs.s.stop(n+1.2);snd.cs=null}}
- if(g.mode=='done'&&g.endT>24&&!snd.cs&&(g.verse||0)<3){g.quiet=(g.quiet||0)+1/60;if(g.quiet>2.2){g.quiet=0;g.verse=(g.verse||0)+1;snd.carol()}}
+ if(g.mode=='done'&&g.endT>24&&!snd.cs&&(g.verse||0)<3){g.quiet=(g.quiet||0)+1/60;if(g.quiet>6){g.quiet=0;g.verse=(g.verse||0)+1;snd.carol()}}
  const danger=hunt.now||raid.ph=='come'||raid.ph=='seize'||raid.ph=='away'?.5:1;
  to(m.g,(g.mode=='out'||g.lost?.12:g.mode=='done'?0:(.56+.06*friends)*(1-(g.helped2&&d>SQUARE.at&&d<L3+40?1:near))*danger*(1-.4*hw)*(1-wild_)*(d>END-30?0:1)),g.mode=='done'?.7:1.2);to(m.f,g.mode=='done'?700:Math.min(16000,5200*2**(friends*.55)),2)}
 const setMute=m=>{muted=m;$('mute').textContent=m?'Sound on':'Sound off';if(snd)snd.out.gain.setTargetAtTime(m?0:.8,AC.currentTime,.05)};
