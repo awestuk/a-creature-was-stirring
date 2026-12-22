@@ -1223,7 +1223,7 @@ function search(dt){const g=G,Q=FOLD,f=flock,T_=tapping();g.ct+=dt;g.trip+=dt;g.
  // where she goes
  {let tx=null,tz,v=0;if(g.cp==2&&!f.lost&&g.ct>.7){const q=dl();if(q>1.15){tx=px;tz=pz;v=Math.min(2.05,(q-1)*3)}}else if(f.lost&&f.gone>1.6&&f.gone<4){[tx,tz]=[SPOTS[f.i][0],-SPOTS[f.i][1]];v=.7}else if(f.home){tx=doe.x+2.62;tz=doe.z-.4;v=Math.min(1.8,Math.hypot(tx-calf.x,tz-calf.z)*2.5)}
   calf.v=v;if(tx!=null){const a=tx-calf.x,c=tz-calf.z,q=Math.hypot(a,c)||1;if(q>.05){calf.x+=a/q*v*dt;calf.z+=c/q*v*dt}for(const m of humps)if(m.want>.3){const a=calf.x-m.x,c=calf.z-m.z,q=Math.hypot(a,c)||.01;if(q<1.25){calf.x=m.x+a/q*1.25;calf.z=m.z+c/q*1.25}}{const a=calf.x-doe.x,c=calf.z-doe.z,q=Math.hypot(a,c)||.01;if(q<2.5){calf.x=doe.x+a/q*2.5;calf.z=doe.z+c/q*2.5}}}
-  const to=f.home?v<.3?[doe.x,doe.z]:[tx,tz]:v&&f.lost?[tx,tz]:[px,pz];calf.h+=wrapA(Math.atan2(to[0]-calf.x,to[1]-calf.z)-calf.h)*Math.min(1,dt*5)}
+  const to=f.home?v<.3?[doe.x,doe.z]:[tx,tz]:v&&f.lost?[tx,tz]:[px,pz];if(v>.05||f.home)calf.h+=wrapA(Math.atan2(to[0]-calf.x,to[1]-calf.z)-calf.h)*Math.min(1,dt*5);calf.look=ease(calf.look||0,f.home?0:.65*Math.sin(Math.atan2(px-calf.x,pz-calf.z)-calf.h),dt,5)}
  if(g.cp==4&&Math.hypot(px-Q.px,pz+Q.pd)<.8){planted.visible=false;fir.visible=true;g.helped3=1;g.left=STUMBLES;g.squash=1;f.dip=1;puff(12,1);snd?.fx('rustle',0.3,520,.25,.2);Object.assign(g,{mode:'run',v:1.4,safe:2.5,trip:9,gustAt:6,buf:0,steer:0,bell:12,x:Math.max(-1.7,Math.min(1.7,px)),from:[cam.position.clone(),world.look.clone()],bl:0,blT:2.4});prompt.s=null;ui();say('Now your tree will light the way.',3.4)}
  world(dt)}
 function foldLife(dt){string(dt);const g=G,t=g.t,f=flock,on=Math.abs(g.d-FOLD.at)<75&&g.mode!='done'&&g.mode!='title';doe.visible=on;calf.visible=on&&(flock.seen||flock.home||g.cp>=2&&g.clr==2);humps.forEach(m=>{m.m.visible=on;m.k=ease(m.k,m.want,dt,9);if(on)m.m.scale.set(1.05*(.75+.25*m.k),1.02*m.k,1.05*(.75+.25*m.k))});
@@ -1232,7 +1232,7 @@ function foldLife(dt){string(dt);const g=G,t=g.t,f=flock,on=Math.abs(g.d-FOLD.at
  for(const s of[calf,doe]){s.hop=Math.max(0,(s.hop||0)-dt*1.1);s.run=(s.run||0)+dt*(s.v||0);const go=sat((s.v||0)*1.4),k=s.s,b=s==calf?s.up=ease(s.up,g.cp>=2&&g.clr==2||f.home?1:f.seen?.34:.12,dt,6):1;
   s.position.set(s.x,H(s.x,s.z)+(.86*b-(1-b)*.02)*k+Math.abs(Math.sin(s.hop*9))*.3*s.hop+go*Math.abs(Math.sin(s.run*4.6))*.07,s.z);s.rotation.set(go*.05*Math.sin(s.run*4.6),s.h,s==calf&&b<.9?.05*Math.sin(t*30)*(s.hop>0?1:.25):0);s.scale.setScalar(k);
   s.legs.forEach((q,i)=>q.rotation.x=go*.6*Math.sin(s.run*4.6+(i==0||i==3?0:3.14)));
-  const near=f.home&&(s.v||0)<.3;s.head.rotation.set((s==doe?near?.55:t-(s.call??-9)<1?-.35:0:near?-.45:0)+.06*Math.sin(t*1.6+k),near?.25*Math.sin(t*1.1):s==doe?.3*Math.sin(t*.6):0,0)}}
+  const near=f.home&&(s.v||0)<.3;s.head.rotation.set((s==doe?near?.55:t-(s.call??-9)<1?-.35:0:near?-.45:0)+.06*Math.sin(t*1.6+k),near?.25*Math.sin(t*1.1):s==doe?.3*Math.sin(t*.6):s.look||0,0)}}
 
 /* ---------- passes ---------- */
 const CU={t0:{value:null},t1:{value:null},t2:{value:null},uR:U.uR,uT:U.uT,uNight:U.uNight,uDrain:{value:.08},uDraw:{value:0},uU:{value:1},uDrift:U.uDrift,uPaper:{value:hx('#efe6d3')},uInk:{value:hx('#3a2a22')},uSpot:{value:hx('#a63a28')}};
