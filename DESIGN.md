@@ -8,12 +8,13 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 - The wood closes every view at the start (`deepWood`). It draws apart as he leaves it, and only then do the village and the oak with its lit door stand on the horizon.
 
 ## The journey
-- Six stretches (`LEGS`): leaving the wood, the open field, dusk, the town, night, the last field. Out in the fields, each is faster and more crowded than the one before.
+- Six stretches (`LEGS`): leaving the wood, the open field, dusk, the town, night, the last field. It never gets easier: every stretch is about as busy as the end of the wood or busier, and each field is faster than the last. `fillIn` closes any long empty gap outside the town.
 - `fury(d)` is the one curve behind the weather. It rises from a breeze through driving rain and sleet to a blizzard, peaks on the last field, and drops only among the houses and in the lee of the oak. Wind, sound, visibility, lantern flicker and gust strength all follow it.
 - He speeds up over 30 seconds of clean running, by up to 36% (`QUICKEST`, `STRIDE`; the earlier stretches start quicker and gain less, set by `q` in `LEGS`). A stumble resets it.
 
 ## Things in the way
 - The wood brings its own in a few at a time (`WOOD`): twigs and stones first, then toadstools and pine cones, then roots and a hedgehog, and last the tree stumps. A cone falls from the trees ahead with its shadow already on the snow, and the hedgehog trundles slowly across. Stumps have to be passed; the rest can be jumped.
+- Falling things and the hedgehog carry on all the way. Cones drop from bare trees leaning over the open field and dusk; after that it is icicles (`ICICLES`), from the strings of lights in the town and from frozen boughs at night. An icicle shivers, lets go and sticks in the ground where it lands.
 
 ## Stumbles
 - Until he leaves the town a stumble only slows him, and the lantern's flames are not shown.
@@ -41,13 +42,13 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 
 ## Clearings
 - The run is always forwards. At a clearing he has to stop: the camera swings round to the side and he can walk freely in any direction. Clearings cannot be skipped.
-- He cannot lose the journey in one, but the storm keeps building while he works (`late`).
+- He cannot lose the journey in one, except to the robin's hawk, but the storm keeps building while he works (`late`).
 
 ### The robin (`GLADE`, in the wood)
 - He runs for a little over half a minute before he meets her, so the steering and jumping are familiar first (`START`).
 - She is caught in brambles across the path. He stands the tree in the snow, takes hold of each of five loose ends and pulls it away, then fetches the tree.
 - A hawk circles while he works (`raid`). Its shadow slides towards him or towards the standing tree. A jump close by frightens it off, so he has to break away to guard the tree.
-- If it catches him he is knocked back and loses his hold. If it lifts the tree he can jump and pull it back; otherwise it carries it up and drops it after about three seconds. It costs him time, not flames.
+- If it catches him he is knocked back and loses his hold. If it lifts the tree there are about three and a half seconds to jump and pull it back. After that it flies off with it, and the journey starts again from the wood.
 - She shows him the right way at the forks afterwards.
 
 ### The lost vole (`SQUARE`, in the town)
@@ -62,7 +63,7 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 - A calf is stuck in one of four snowdrifts, a different one each journey (`SPOTS`). Her mother calls from a stone wall, with bells on her collar.
 - The calf's hoofprints lead away from her mother. They come up one after another, always a few strides ahead of him, and then stay.
 - He digs her out, then leads her back. She keeps to his light: when the flame dips she needs him close, and if he runs ahead she stops until he comes back for her.
-- Her mother has antlers because female reindeer keep theirs through winter.
+- Her mother has antlers because female reindeer keep theirs through winter. Her nose is red and glows a little, so she can be found in the dark.
 - The storm eases a little in the hollow, and the owls wait until he is well past it.
 
 ## The town
