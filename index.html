@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:8px 13px;min-
 #tools button{font-size:16px}
 button:hover{text-decoration:underline;text-underline-offset:4px}
 button:focus-visible{outline:2px solid var(--spot);outline-offset:-3px}
-#line{position:fixed;left:50%;bottom:7%;transform:translateX(-50%);padding:5px 18px;background:var(--bg);font-size:23px;font-style:italic;width:max-content;max-width:88vw;box-sizing:border-box;text-align:center;line-height:1.25;opacity:0;transition:opacity 1s}
+#line{position:fixed;text-wrap:balance;left:50%;bottom:7%;transform:translateX(-50%);padding:5px 18px;background:var(--bg);font-size:23px;font-style:italic;width:max-content;max-width:88vw;box-sizing:border-box;text-align:center;line-height:1.25;opacity:0;transition:opacity 1s}
 #line.on{opacity:1}
 #card{position:fixed;left:50%;bottom:7%;transform:translateX(-50%);width:min(500px,calc(100% - 40px));padding:20px 26px 16px;background:var(--bg);text-align:center}
 #card h1{font-size:clamp(30px,5vw,42px);line-height:1.05;margin:0 0 8px}
@@ -699,7 +699,7 @@ const INTRO=14.2,skyward=new T.Vector3;
 function opening(dt,z,X){const g=G,T_=g.it+=dt,gy=H(0,z),sw=sm(2.9,9,T_),th=Math.PI*(1-sw),up=sm(7.6,10.4,T_),r=lerp(9.5,3.5,sm(.2,3.4,T_))+1.0*Math.sin(Math.PI*sw)+.7*Math.sin(Math.PI*sw)+6*up,h_=lerp(.75,1.05,sm(0,3,T_))+.55*Math.sin(Math.PI*sw)+8.2*up,side_v=Math.sin(Math.PI*sat((T_-3.4)/5));
  const p=new T.Vector3(X-Math.sin(th)*r,gy+h_,z+Math.cos(th)*r),l=new T.Vector3(X+side_v*2.4,gy+.72+side_v*.62+up*1.2,z-up*20),e=sm(11,INTRO,T_);
  cam.position.lerp(p,1-e);world.look.lerp(l,1-e);
- if(T_>2.6&&!g.s1){g.s1=1;snd?.rumble()}if(T_>9.3&&!g.s2){g.s2=1;say('Home is a long way off. Beyond the wood. It\'s getting dark. Hurry!',4.6)}
+ if(T_>2.6&&!g.s1){g.s1=1;snd?.rumble()}if(T_>7.4&&!g.s2){g.s2=1;say('It\'s Christmas Eve, and home is a long way off. Beyond the wood. It\'s getting dark. Hurry!',6.8)}
  if(T_>=INTRO){g.mode='run';g.safe=1.2;ui()}
  return lerp(z+30,cam.position.z,sm(4,9,T_))}
 function skip(){if(G.mode!='intro')return;G.from=[cam.position.clone(),world.look.clone()];G.bl=0;G.mode='run';G.safe=2;ui()}
