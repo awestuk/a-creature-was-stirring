@@ -13,7 +13,8 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 - He speeds up over 30 seconds of clean running, by up to 36% (`QUICKEST`, `STRIDE`). A stumble resets it.
 
 ## Stumbles
-- Each stumble dims the lantern. Five put it out (`STUMBLES`).
+- Until he leaves the town a stumble only slows him, and the lantern's flames are not shown.
+- From nightfall each stumble dims the lantern. Five put it out (`STUMBLES`).
 - Carrying on resumes at the same spot with a fresh lantern and the next few yards cleared.
 - The last field is the exception. He enters it with at least three flames, and if the lantern goes out there he starts again from the wood.
 - Brambles count as stumbles. Blown leaves only bat at him.
@@ -28,7 +29,10 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 - The shadow finds him, follows him, then commits. He escapes under the dock leaves, or by sidestepping once it commits. Being caught is one stumble.
 
 ## Home
-- A furnished room seen through the open door, with three mice waiting. He goes in, the tree comes off his back and is lit, and the carol plays. There is no score.
+- A furnished room seen through the open door, with three mice waiting. He goes in, the tree comes off his back and is lit, and the carol plays. The last words are "Home. Merry Christmas". There is no score.
+
+## Words
+- Captions and cards speak to the player as "you". The robin and the vole are "she".
 
 ## Clearings
 - The run is always forwards. At a clearing he has to stop: the camera swings round to the side and he can walk freely in any direction. Clearings cannot be skipped.
@@ -38,12 +42,12 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 - He runs for a little over half a minute before he meets her, so the steering and jumping are familiar first (`START`).
 - She is caught in brambles across the path. He stands the tree in the snow, takes hold of each of five loose ends and pulls it away, then fetches the tree.
 - A hawk circles while he works (`raid`). Its shadow slides towards him or towards the standing tree. A jump close by frightens it off, so he has to break away to guard the tree.
-- If it catches him he loses a flame. If it lifts the tree he has about three seconds to jump and pull it back, for one flame, or it drops the tree and he loses two. It never takes his last flame.
+- If it catches him he is knocked back and loses his hold. If it lifts the tree he can jump and pull it back; otherwise it carries it up and drops it after about three seconds. It costs him time, not flames.
 - She shows him the right way at the forks afterwards.
 
 ### The lost vole (`SQUARE`, in the town)
 - A little vole by the big tree, whose candle has blown out. He shares his lantern flame and walks her back to the carol singers, and the carol grows fuller.
-- The wind gets up every couple of seconds on the way, from a new direction each time (`gale`). She stops, and he has to stand between her and it or her candle goes out and he must light it again. The warning grows a little longer each time it does.
+- The wind gets up about twice on the way, from a new direction each time (`gale`). She stops, and he has to stand between her and it or her candle goes out and he must light it again. The warning grows a little longer each time it does.
 - One steady view over the whole square, which never swings round.
 
 ## The town

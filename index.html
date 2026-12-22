@@ -43,7 +43,7 @@ Math.random2=Math.random;   // the true dice; Math.random itself is re-seeded be
 const STUMBLES=5;          // how many times he can stumble before the lantern goes out
 // where the path divides: [from, to]. The two ways swing WAY units apart and meet again.
 const FORKS=[[212,304],[448,544],[828,926]],WAY=5.8,BEND=20;
-const START=-75;           // where he sets out, that much deeper in the wood than the count of the journey begins
+const START=-105;           // where he sets out, that much deeper in the wood than the count of the journey begins
 const TOWN=[610,775];      // from where to where he is among houses
 
 /* ---------- shaders ---------- */
@@ -422,10 +422,10 @@ const gustLines=many(9,()=>{const L=R(3.4,1.8),pts=many(16,i=>[0,i/15*L,0]).map(
 
 /* ---------- the journey ---------- */
 const LEGS=[
- {name:'Leaving the wood',len:165,v:5,gap:10,kinds:'twig stone twig stone',gust:0},
- {name:'The open field',len:245,v:5.6,gap:9,kinds:'puddle bramble stone boulder twig puddle bramble',gust:10},
- {name:'Dusk',len:200,v:6.2,gap:8.6,kinds:'drift bramble ice boulder stone drift twig ice',gust:7.5},
- {name:'The town',len:165,v:6.2,gap:8.8,kinds:'parcel barrel walker sledge ice parcel barrel walker',gust:0},
+ {name:'Leaving the wood',len:165,v:5.8,gap:10,kinds:'twig stone twig stone',gust:0},
+ {name:'The open field',len:245,v:6.1,gap:9.4,kinds:'puddle bramble stone boulder twig puddle bramble',gust:10},
+ {name:'Dusk',len:200,v:6.4,gap:8.6,kinds:'drift bramble ice boulder stone drift twig ice',gust:7.5},
+ {name:'The town',len:165,v:6.4,gap:8.8,kinds:'parcel barrel walker sledge ice parcel barrel walker',gust:0},
  {name:'Night',len:265,v:6.7,gap:8.2,kinds:'boulder drift ice bramble twig stone drift ice boulder twig',gust:6},
  {name:'The last field',len:170,v:7.2,gap:7.6,kinds:'boulder drift bramble ice twig drift boulder stone twig',gust:4.6}];
 let acc=0;for(const l of LEGS){l.at=acc;acc+=l.len}const END=acc;LEGS[0].at=START;LEGS[0].len-=START;
@@ -499,7 +499,7 @@ const deepWood=[-1,1].map(s=>{const l=[];for(let i=0;i<78;i++){const u=i/78,x=s*
 /* ---------- landmarks and company ---------- */
 const marks=[],mark=(g,d,x,o={})=>{const m=add(g);m.position.set(x,H(x,-d)+(o.y||0),-d);m.scale.setScalar(o.s||1);m.rotation.y=o.r||0;marks.push([m,d]);return m};
 const trunks=[];
-{const wood=many(3,()=>bareTree());for(let i=0;i<54;i++){const d=START-12+i*4.3+R(2),x=(i%2?1:-1)*(3.1+R(4.5)+Math.max(0,d-95)*.07);if(d>START+13&&trunks.push([x,-d]))mark(wood[i%3],d,x,{s:R(1.35,.95),r:R(6.28)})}
+{const wood=many(3,()=>bareTree());for(let i=0;i<61;i++){const d=START-12+i*4.3+R(2),x=(i%2?1:-1)*(3.1+R(4.5)+Math.max(0,d-95)*.07);if(d>START+13&&trunks.push([x,-d]))mark(wood[i%3],d,x,{s:R(1.35,.95),r:R(6.28)})}
  for(let i=0;i<30;i++){const d=START-13-R(34),x=side(2.6,26);mark(wood[i%3],d,x,{s:R(1.5,1),r:R(6.28)})}for(let i=0;i<5;i++)mark(wood[i%3],START-24-i*4,R(2.4,-2.4),{s:1.4,r:i})}
 {const C='#7a6a58',o={id:15,cap:1,seg:8},bar=(a,b,r=.13)=>limb(a,b,r,r,C,o),l=[bar([-3.3,-.3,0],[-3.3,6,0],.3),bar([3.3,-.3,0],[3.25,6,0],.3)];
  for(let i=0;i<5;i++)l.push(bar([-3.3,2.75+i*.62,.05],[3.3,2.7+i*.62,.05],.1));l.push(bar([-3.2,2.75,.16],[3.1,5.2,.16],.08),bar([0,2.7,.16],[0,5.25,.16],.09));
@@ -516,7 +516,7 @@ const bird=new T.Group(),birdW=[];scene.add(bird);
 {const B='#8a6a4a',up={r:[.55,0,0]};add(merge([ball([0,.42,0],[.27,.29,.37],B,{id:9.5,...up}),ball([0,.45,.12],[.225,.25,.27],'#c8412a',{id:6}),ball([0,.76,.16],[.19,.185,.2],B,{id:9.5}),ball([0,.7,.24],[.15,.14,.14],'#c8412a',{id:6}),part(new T.ConeGeometry(.04,.16,7),'#3a2d22',{m:M([0,.74,.43],[1.57,0,0]),id:16}),
   ball([-.13,.8,.27],[.03,.035,.03],'#15100d',{id:16}),ball([.13,.8,.27],[.03,.035,.03],'#15100d',{id:16}),limb([0,.36,-.25],[0,.3,-.78],.09,.13,B,{id:9.5,seg:5}),limb([-.08,.2,0],[-.09,0,.03],.018,.018,'#4a3527',{id:16,seg:4}),limb([.08,.2,0],[.09,0,.03],.018,.018,'#4a3527',{id:16,seg:4})]),bird);
  for(const s of[-1,1]){const w=new T.Group();w.position.set(s*.2,.52,-.02);const m=add(wing(.72,'#77593d',9.5),w);m.rotation.y=-s*1.57;bird.add(w);birdW.push([w,s])}}
-const perch=[{d:START+14,x:2.3},{d:START+42,x:-2.35},{d:START+68,x:2.3},{d:14,x:-2.3}];for(let d=36,i=0;d<END-22;d+=27+(i%3)*4,i++){const f=FORKS.findIndex(([a,b])=>d>a-16&&d<b);perch.push(f>=0?{f}:Math.abs(d-LEGS[1].at)<14?{d:LEGS[1].at,x:1.2,y:2.83}:Math.abs(d-LEGS[2].at)<14?{d:LEGS[2].at,x:-1.1,y:2.84}:{d,x:(i%2?-1:1)*2.25})}
+const perch=[{d:START+14,x:2.3},{d:START+42,x:-2.35},{d:START+68,x:2.3},{d:START+96,x:-2.3},{d:18,x:2.3}];for(let d=36,i=0;d<END-22;d+=27+(i%3)*4,i++){const f=FORKS.findIndex(([a,b])=>d>a-16&&d<b);perch.push(f>=0?{f}:Math.abs(d-LEGS[1].at)<14?{d:LEGS[1].at,x:1.2,y:2.83}:Math.abs(d-LEGS[2].at)<14?{d:LEGS[2].at,x:-1.1,y:2.84}:{d,x:(i%2?-1:1)*2.25})}
 {const seen={};for(let i=0;i<perch.length;i++){const f=perch[i].f;if(f==null)continue;if(seen[f]){perch.splice(i--,1);continue}seen[f]=1;const[a,b]=FORKS[f];perch.splice(i,1,{d:a-3,x:1.95,mid:1},{d:a+21,x:2.1,f,hint:1},{d:a+44,x:-2.2,f},{d:b-14,x:2.2,f});i+=3}}
 perch.push({home:1,d:END+2});
 {const i=perch.findIndex(p=>p.d>104),n=perch.filter(p=>p.d>104&&p.d<150).length;perch.splice(i,n,{d:104,x:2.25},{d:132.5,x:0,y:.5,caught:1})}
@@ -667,7 +667,7 @@ U.uClear.value.set(0,-GLADE.at,GLADE.r);
   for(let i=1;i<=4;i++){const q=P(i/4);l.push(limb(a,q,r*(1-(i-1)*.2),r*(1-i*.2),C,o));a=q}
   for(let i=0;i<8;i++){const u=R(.97,.36),p=P(u),w=R(6.28),L=h*R(.3,.16),e=[p[0]+Math.cos(w)*L,p[1]+L*R(.9,.45),p[2]+Math.sin(w)*L];l.push(limb(p,e,r*.36,r*.14,C,{id:7,seg:4}));for(let k=0;k<2;k++){const v=w+R(1.2,-1.2),m=[p[0]+(e[0]-p[0])*.6,p[1]+(e[1]-p[1])*.6,p[2]+(e[2]-p[2])*.6];l.push(limb(k?m:e,[(k?m:e)[0]+Math.cos(v)*L*.55,(k?m:e)[1]+L*.5,(k?m:e)[2]+Math.sin(v)*L*.55],r*.14,r*.05,C,{id:7,seg:3}))}}return l};
  const put=(l,x,d)=>trunks.push([x,-d])&&merge(l).applyMatrix4(M([x,H(x,-d),-d],[0,R(6.28),0])),open=(x,d)=>Math.hypot(x,d-GLADE.at)>GLADE.r+1.1;
- for(let c=-5;c<9;c++){const l=[],d0=12+c*16,thin=1-sat((d0-138)/45);for(const s of[-1,1])for(let i=0;i<21*thin;i++){const d=d0+R(16),x=s*(3.6+Math.pow(R(),1.35)*21);if(open(x,d))l.push(put(sapling(),x,d))}
+ for(let c=-7;c<9;c++){const l=[],d0=12+c*16,thin=1-sat((d0-138)/45);for(const s of[-1,1])for(let i=0;i<21*thin;i++){const d=d0+R(16),x=s*(3.6+Math.pow(R(),1.35)*21);if(open(x,d))l.push(put(sapling(),x,d))}
   for(let i=0;i<2;i++){const d=d0+R(16),x=side(2.9,8);if(open(x,d))l.push(put([limb([0,-.2,0],[0,R(.75,.4),0],.42,.34,'#6b5846',{id:18,cap:1,seg:12}),ball([0,.62,0],[.36,.1,.34],'#f4f4f6',{id:29})],x,d))}
   if(l.length){const m=add(merge(l));marks.push([m,d0+16])}}
  for(let i=0;i<34;i++){const d=START+16+R(140-START),x=side(4.6,17);if(open(x,d)&&trunks.push([x,-d]))mark(bareFir,d,x,{s:R(5.4,2.6),r:R(6),y:.7})}
@@ -690,7 +690,8 @@ function strandEnd(s){const j=Math.sin(G.t*2.4+s.a*3)*.05,r=1.8;return V(GLADE.t
 // the hawk comes for him, or for the tree, while he works. A jump close by frightens it off.
 const raid={ph:'off',t:0,n:0,x:0,z:0,tree:0,lift:0,msg:''};
 function raidReset(){Object.assign(raid,{ph:'off',t:0,n:0,tree:0,lift:0,msg:'',see:0,a:0});if(!hunt.now){hunter.visible=false;U.uHawk.value.w=0}}
-const dim=n=>{G.left=Math.max(1,G.left-n);hud()};
+const dark_=()=>G.d>=LEGS[4].at;
+const dim=n=>{if(!dark_())return;G.left=Math.max(1,G.left-n);hud()};
 function hop(){if(G.y<=0){G.vy=4.9;G.y=.001;snd?.puff(520,.09,.22);puff(6,.8)}}
 function shoo(){raid.ph='flee';raid.t=0;raid.fx=raid.x-G.wx||.3;raid.msg='';raid.lift0=raid.lift;puff(10,1.3,'snow',raid.x);snd?.cry(1);snd?.puff(900,.35,.3)}
 function hawkRaid(dt,px,pz){const g=G,r=raid;r.t+=dt;const TX=GLADE.px,TZ=-GLADE.pd,cx=0,cz=-GLADE.at,busy=r.ph=='come'||r.ph=='seize';
@@ -876,7 +877,7 @@ function enter2(){const g=G;Object.assign(g,{clr:1,mode:'clear',cp:0,ct:0,hold:-
 const gale={ph:'calm',t:0,a:0,n:0,out:0,k:0,bare:0},gusts=(()=>{const g=merge([strip(many(9,i=>[.12*Math.sin(i*.8),.05*Math.sin(i*.9),i*.24-1]),u=>.028*Math.sin(Math.PI*u)+.003,'#4b5666',{id:45}),strip(many(9,i=>[.12*Math.sin(i*.8),.05*Math.sin(i*.9),i*.24-1]).map(p=>[p[1],p[0]+.1,p[2]]),u=>.028*Math.sin(Math.PI*u)+.003,'#4b5666',{id:45})]);return many(22,i=>{const m=add(g);m.visible=false;m.k=[R(3,-3),R(1.7,.12),R(),R(1.25,.8)];return m})})();
 const upwind=()=>[vole.x-Math.sin(gale.a)*1.02,vole.z-Math.cos(gale.a)*1.02],sheltered=(px,pz)=>{const a=px-vole.x,c=pz-vole.z,q=Math.hypot(a,c)||1;return q<1.6&&-(a*Math.sin(gale.a)+c*Math.cos(gale.a))/q>.7};
 function blow(dt,px,pz){const w=gale;w.t+=dt;
- if(w.ph=='calm'){if(w.t>1.8){w.ph='rise';w.t=0;w.bare=0;w.len=2+.3*Math.min(3,w.out)+(w.n?0:.7);do w.a=Math.random2()*6.283;while(sheltered(px,pz));w.n++;snd?.puff(420,.28,2.2)}}
+ if(w.ph=='calm'){if(w.t>2.5){w.ph='rise';w.t=0;w.bare=0;w.len=2+.3*Math.min(3,w.out)+(w.n?0:.7);do w.a=Math.random2()*6.283;while(sheltered(px,pz));w.n++;snd?.puff(420,.28,2.2)}}
  else if(w.ph=='rise'){if(w.t>w.len){w.ph='blow';w.t=0;snd?.puff(760,.55,1.3)}}
  else{if(!sheltered(px,pz))w.bare+=dt;if(w.bare>.22){vole.lit=false;w.out++;w.ph='calm';w.t=0;G.cp=1;G.ct=1.3;G.act=0;snd?.puff(2200,.16,.3)}else if(w.t>1.25){w.ph='calm';w.t=0;vole.hop=.5;snd?.tone(880,.05,.9)}}}
 function galeLook(dt){const w=gale,on=G.mode=='clear'&&G.clr&&w.ph!='calm';w.k=ease(w.k,on?w.ph=='blow'?1:.55:0,dt,on?4:3);const s=Math.sin(w.a),c=Math.cos(w.a);w.f=(w.f||0)+dt*(.45+.75*w.k);gusts.forEach((m,i)=>{m.visible=w.k>.05&&i/22<w.k*1.1;if(!m.visible)return;const[p,y,f,z]=m.k,u=(w.f*z+f)%1,a=u*9-4.5;const x=vole.x+s*a+c*p,o=vole.z+c*a-s*p;m.position.set(x,H(x,o)+y+.12*Math.sin(a*1.3+i),o);m.rotation.y=w.a;const e=Math.sin(Math.PI*u);m.scale.set(1.2*e,1.2*e,1.15*(.5+.6*w.k))})}
@@ -898,9 +899,9 @@ function kindness(dt){const g=G,Q=SQUARE;g.ct+=dt;g.trip+=dt;g.safe=1;g.late=Mat
  const was=Math.floor(g.ph/6.2832);g.ph+=dt*sp_*2.7;if(Math.floor(g.ph/6.2832)!=was&&sp_>.4&&g.y<=0){step_();snd?.puff(1500,.05,.07)}
  g.x=g.wx=px;g.d=-pz;
  // she trots along behind
- if(g.cp==2){const q=dv();if(q>1.05&&gale.ph=='calm'){const v=Math.min(1.3,(q-.9)*3.2);vole.x+=(px-vole.x)/q*v*dt;vole.z+=(pz-vole.z)/q*v*dt;vole.run=(vole.run||0)+dt*v}vole.h+=wrapA(Math.atan2(px-vole.x,pz-vole.z)-vole.h)*Math.min(1,dt*7)}
+ if(g.cp==2){const q=dv();if(q>1.05&&gale.ph=='calm'){const v=Math.min(1.75,(q-.9)*3.2);vole.x+=(px-vole.x)/q*v*dt;vole.z+=(pz-vole.z)/q*v*dt;vole.run=(vole.run||0)+dt*v}vole.h+=wrapA(Math.atan2(px-vole.x,pz-vole.z)-vole.h)*Math.min(1,dt*7)}
  else if(g.cp<2)vole.h+=wrapA(Math.atan2(px-vole.x,pz-vole.z)-vole.h)*Math.min(1,dt*3);
- if(g.cp==4&&Math.hypot(px-Q.px,pz+Q.pd)<.8){planted.visible=false;fir.visible=true;g.helped2=1;g.squash=1;puff(12,1);snd?.puff(520,.25,.2);Object.assign(g,{mode:'run',v:1.4,safe:2.5,trip:9,gustAt:6,buf:0,steer:0,bell:12,x:Math.max(-1.7,Math.min(1.7,px)),from:[cam.position.clone(),world.look.clone()],bl:0,blT:2.4});prompt.s=null;ui();say('They sing him on his way.',3.4)}
+ if(g.cp==4&&Math.hypot(px-Q.px,pz+Q.pd)<.8){planted.visible=false;fir.visible=true;g.helped2=1;g.squash=1;puff(12,1);snd?.puff(520,.25,.2);Object.assign(g,{mode:'run',v:1.4,safe:2.5,trip:9,gustAt:6,buf:0,steer:0,bell:12,x:Math.max(-1.7,Math.min(1.7,px)),from:[cam.position.clone(),world.look.clone()],bl:0,blT:2.4});prompt.s=null;ui();say('They sing you on your way.',3.4)}
  world(dt)}
 function townLife(dt){galeLook(dt);const g=G,d=g.d,t=g.t,near=Math.abs(d-SQUARE.at)<175;vole.visible=near;if(near){
   if(vole.home||g.cp>=3&&g.clr&&(g.mode=='clear'||g.helped2)){vole.home=true;crate.updateMatrixWorld(true);const s=gapSpot(),e=1-Math.exp(-dt*5);vole.x=lerp(vole.x,s.x,e);vole.z=lerp(vole.z,s.z,e);vole.up=ease(vole.up||0,.56,dt,6);vole.h=ease(vole.h,-.45,dt,5)}else vole.up=0;
@@ -909,7 +910,7 @@ function townLife(dt){galeLook(dt);const g=G,d=g.d,t=g.t,near=Math.abs(d-SQUARE.
   const beat=t*Math.PI/.8;choir.forEach((m,i)=>{m.position.y=.56+Math.abs(Math.sin(beat+i*.3))*.035;m.rotation.z=.05*Math.sin(beat*.5+i)});singers.forEach((m,i)=>{m.rotation.set(0,m.r0,.025*Math.sin(beat*.5+i*.8));m.position.y=m.y0+Math.abs(Math.sin(beat*.5+i*.4))*.04});
   const k=sat((g.struckT!=null?t-g.struckT:g.struck?9:0)/1.2);hands[0].rotation.z=(1-k)*.21;hands[1].rotation.z=-5*Math.PI/6+(1-k)*.02;GREAT.lights.scale.setScalar(1);
   if(!g.struck&&d>SQUARE.in-3&&g.mode!='title'){g.struck=1;g.struckT=t;snd?.strike(5)}if(!g.struck)g.struckT=null}
- friends.forEach((f,i)=>{if(Math.abs(f.at-d)>75)return;f.position.y=H(f.position.x,-f.at)+Math.abs(Math.sin(t*4+i))*.06;f.hl.visible=true;if(!f.done&&g.mode=='run'&&d>f.at-1.2&&d<f.at+3){f.done=1;snd?.tone(880,.07,1.2);snd?.tone(1318,.05,1.4,.12);if(g.left<STUMBLES){g.left++;hud()}if(!i)say('The voles have come out to light his way.',3.4)}});
+ friends.forEach((f,i)=>{if(Math.abs(f.at-d)>75)return;f.position.y=H(f.position.x,-f.at)+Math.abs(Math.sin(t*4+i))*.06;f.hl.visible=true;if(!f.done&&g.mode=='run'&&d>f.at-1.2&&d<f.at+3){f.done=1;snd?.tone(880,.07,1.2);snd?.tone(1318,.05,1.4,.12);if(g.left<STUMBLES){g.left++;hud()}if(!i)say('The voles have come out to light your way.',3.4)}});
  if(snd){const w=sm(125,18,Math.abs(d-SQUARE.at))*(g.mode=='run'||g.mode=='clear'?1:0);snd.choir.g.setTargetAtTime(w*(g.helped2||g.clr&&g.cp>=3?1:.62),AC.currentTime,.3);if(w>.004&&AC.state=='running')snd.sing(g.helped2||g.clr&&g.cp>=3)}}
 
 /* ---------- passes ---------- */
@@ -964,7 +965,7 @@ function start(at=START,side=0){kind.forEach((_,i)=>kind[i]=Math.random2()<.5?-1
 function begin(){start();if(calm)return;Object.assign(G,{mode:'intro',v:0,ph:.6});ui()}
 function relight(){if(G.d>=LEGS[5].at)return start();if(hunt.now){hunt.now.done=1;hunt.now=null}for(const h of HUNTS)if(h.at>G.d-1&&h.at-G.d<14)h.done=1;for(const o of course)if(o.d>G.d-2&&o.d<G.d+11)o.gone=1;Object.assign(G,{mode:'run',vx:0,y:0,vy:0,v:1,left:STUMBLES,trip:9,safe:2.2,buf:0,gust:0,gt:0,gustAt:6,endT:0,pace:0});bot=false;paused=false;audio();snd?.puff(1800,.12,.3);ui()}
 const say=(t,s=3.4)=>{$('line').textContent=t;$('line').classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>$('line').classList.remove('on'),s*1000)};
-function hit(o){puff(16,1.6,o.k=='puddle'?'water':o.k=='drift'?'snow':undefined);o.hit=1;G.trip=0;G.pace=0;G.safe=1.9;G.v*=.35;if(!bot||G.mode=='run'){G.left--;hud()}
+function hit(o){puff(16,1.6,o.k=='puddle'?'water':o.k=='drift'?'snow':undefined);o.hit=1;G.trip=0;G.pace=0;G.safe=1.9;G.v*=.35;if(!bot||G.mode=='run'){if(dark_())G.left--;hud()}
  snd?.puff(o.k=='puddle'?1300:o.k=='drift'?700:190,.5,.35,'lowpass');snd?.tone(82,.22,.25);
  if(G.left<=0){G.mode='out';G.endT=0;setTimeout(ui,1500)}}
 function think(){steerClear();const h=hunt.now;if(h&&hunt.u>.4&&hunt.u<1.03){const w=h.c*1.02-G.x;G.steer=game.brave?0:Math.abs(w)>.2?Math.sign(w):0}}
@@ -977,13 +978,13 @@ function tick(dt){G.t+=dt;const g=G,running=g.mode=='run'||g.mode=='title';
  if(g.mode=='title'&&g.d>98){g.d=30}
  if(g.mode=='clear'){roam(dt);return}
  const li=legAt(g.d),leg=LEGS[li];
- if(g.mode=='run'&&li!=g.leg){g.leg=li;if(li==5){if(g.left<3){g.left=3;hud()}say('The last field. If the lantern goes out here, he must start again.',4.5)}else say(leg.name);if(li>3)snd?.rumble()}
+ if(g.mode=='run'&&li!=g.leg){g.leg=li;if(li==5){if(g.left<3){g.left=3;hud()}say('The last field. If the lantern goes out here, you must start again.',4.5)}else if(li==4){ui();say(`Night. From here each stumble dims the lantern, and ${STUMBLES} put it out.`,5)}else say(leg.name);if(li>3)snd?.rumble()}
  if(g.mode=='run'&&!g.told&&g.d>FORKS[0][0]-15&&g.d<FORKS[0][0]){g.told=1;say('Two ways. Choose, or the wind will.',3.4)}
  g.trip+=dt;g.safe-=dt;g.buf-=dt;
  if(running){if(bot)think();else g.steer=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0)}
  // speed and steering
  const homeward=g.d>END-16&&g.mode=='run';if(homeward){g.mode='home';g.endT=0}
- const target=g.mode=='home'?(g.d>END-4?2.6:4):g.mode=='out'||g.mode=='intro'&&g.it<11.6?0:leg.v*(li==0?sm(-14,40,g.d)*.25+.75:1)*(1+QUICKEST*g.pace);if(g.mode=='run'&&g.trip>1.5)g.pace=Math.min(1,g.pace+dt/STRIDE);
+ const target=g.mode=='home'?(g.d>END-4?2.6:4):g.mode=='out'||g.mode=='intro'&&g.it<11.6?0:leg.v*(li==0?sm(START,START+30,g.d)*.12+.88:1)*(1+QUICKEST*g.pace);if(g.mode=='run'&&g.trip>1.5)g.pace=Math.min(1,g.pace+dt/STRIDE);
  if(g.mode!='done')g.v=ease(g.v,target,dt,g.mode=='out'?1.6:1.5);
  // gusts: a sigh and drawn wind-lines first, then the push
  const f=forkAt(g.d),of=off(g.d);if(running&&leg.gust&&!(f>=0&&g.side==kind[f])){g.gustAt-=dt;if(g.gustAt<=0){g.gustAt=leg.gust*(f>=0&&g.side?.65:1)*(.8+.4*Math.abs(Math.sin(g.d)));g.gt=2.7}}
@@ -1070,12 +1071,12 @@ sky.position.copy(cam.position);ground.position.set(g.cc,0,U.uCamZ.value);far.po
 
 /* ---------- screens ---------- */
 function hud(){$('hud').innerHTML=Array.from({length:STUMBLES},(_,i)=>`<svg viewBox="0 0 17 26" class="${i<G.left?'':'o'}"><path d="M8.5 2C10 8 15 11 15 17.500A6.500 6.500 0 0 1 2 17.500C2 13 6.500 11 8.500 2Z"/></svg>`).join('');$('hud').setAttribute('aria-label',`Lantern: ${G.left} of ${STUMBLES}`)}
-function ui(){const c=$('card'),m=paused?'paused':G.mode,touchy=matchMedia('(pointer:coarse)').matches;hud();$('hud').hidden=!['run','out','paused','clear'].includes(m);$('pause').hidden=!['run','paused','intro','clear'].includes(m);$('pause').textContent=m=='intro'?'Skip':paused?'Carry on':'Pause';
+function ui(){const c=$('card'),m=paused?'paused':G.mode,touchy=matchMedia('(pointer:coarse)').matches;hud();$('hud').hidden=!['run','out','paused','clear'].includes(m)||!dark_();$('pause').hidden=!['run','paused','intro','clear'].includes(m);$('pause').textContent=m=='intro'?'Skip':paused?'Carry on':'Pause';
  const S={
- title:`<h1>A tree for home</h1><p>He has found the right one. Now it has to get across the fields before the light goes.</p><p>${touchy?'Drag to steer, tap to jump.':'Steer with the left and right arrows, jump with space.'} Where the path divides, choose, or the wind will choose for you. His lantern will last ${STUMBLES} stumbles.</p><button class="main" data-a="0">Set off</button>`,
- out:G.d>=LEGS[5].at?`<h1>So close to home</h1><p>The storm has taken the last of the light. There is nothing for it but to go back to the wood.</p><button class="main" data-a="0">Start again</button>`:`<h1>The lantern has gone out</h1><p>He tucks the tree under a hedge and waits until he can light it again.</p><button class="main" data-c="1">Light it and carry on</button><button data-a="0">Start from the wood</button>`,
+ title:`<h1>A tree for home</h1><p>You have found the right one. Now you have to get it across the fields before the light goes.</p><p>${touchy?'Drag to steer, tap to jump.':'Steer with the left and right arrows, jump with space.'} Where the path divides, choose, or the wind will choose for you.</p><button class="main" data-a="0">Set off</button>`,
+ out:G.d>=LEGS[5].at?`<h1>So close to home</h1><p>The storm has taken the last of the light. There is nothing for it but to go back to the wood.</p><button class="main" data-a="0">Start again</button>`:`<h1>The lantern has gone out</h1><p>You tuck the tree under a hedge and wait until you can light it again.</p><button class="main" data-c="1">Light it and carry on</button><button data-a="0">Start from the wood</button>`,
  paused:'<h1>Resting</h1><p>The weather will wait.</p><button class="main" data-r="1">Carry on</button>',
- done:'<h1>Home</h1><p>And the tree is just the right size.</p><button class="main" data-a="0">Make the journey again</button>'}[m];
+ done:'<h1>Home.<br>Merry Christmas</h1><button class="main" data-a="0">Make the journey again</button>'}[m];
  c.hidden=!S;c.className=m;if(S){c.innerHTML=S;$('line').classList.remove('on');if(m!='title')c.querySelector('button').focus({preventScroll:true})}}
 $('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();if(b.dataset.r)pause(false);else if(b.dataset.c)relight();else if(G.mode=='out')start();else begin()});
 const pause=p=>{if(G.mode!='run'&&G.mode!='clear')return;paused=p;ui();if(AC)p?AC.suspend():AC.resume()};

@@ -23,7 +23,7 @@ Then go to <http://localhost:8000>. It needs an internet connection, because thr
 
 In a clearing he stops and can walk in any direction: arrows, WASD or drag to walk, Space or a tap to take hold of something, or to jump when there is nothing in reach. If the hawk comes, jump close to it to frighten it off.
 
-His lantern lasts five stumbles. Where the path divides, choose a way, or the wind will choose for you.
+By day a stumble only slows him down. Once night falls, his lantern lasts five. Where the path divides, choose a way, or the wind will choose for you.
 
 ## How it is made
 
