@@ -50,8 +50,16 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 - The wind gets up about twice on the way, from a new direction each time (`gale`). She stops, and he has to stand between her and it or her candle goes out and he must light it again. The warning grows a little longer each time it does.
 - One steady view over the whole square, which never swings round.
 
+### The lost reindeer (`FOLD`, in the night field)
+- A calf is stuck in one of four snowdrifts, a different one each journey (`SPOTS`). Her mother calls from a stone wall, with bells on her collar.
+- The calf's hoofprints lead away from her mother. They only come up in his lantern light, and then stay. The wind has filled a few.
+- He digs her out, then leads her back. She keeps to his light: when the flame dips she needs him close, and if he runs ahead she stops until he comes back for her.
+- Her mother has antlers because female reindeer keep theirs through winter.
+- The storm eases a little in the hollow, and the owls wait until he is well past it.
+
 ## The town
 - At the end of dusk the path bends into a town lit for Christmas (`TOWN`): a street, a square with a great tree, and a clocktower with the road running under its arch.
+- The church tolls three slow strokes every so often on the way. It grows louder towards the town, fades behind him, and the storm swallows it on the last field (`toll`). Wind and choir dip under each stroke.
 - The clock strikes five as he enters the square. It stays dusk until he leaves the last houses, and night falls there.
 - The houses shelter him, so the storm drops there and returns beyond the last lamp.
 - Its own obstacles, seen from mouse height: walkers' boots, dropped parcels, rolling barrels, sledges with somebody pulling them, a cat, and ice that he slides on without stumbling.

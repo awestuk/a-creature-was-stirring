@@ -21,7 +21,7 @@ Then go to <http://localhost:8000>. It needs an internet connection, because thr
 | Pause | P or Esc | Pause button |
 | Sound | M | Sound button |
 
-In a clearing he stops and can walk in any direction: arrows, WASD or drag to walk, Space or a tap to take hold of something, or to jump when there is nothing in reach. If the hawk comes, jump close to it to frighten it off.
+In a clearing he stops and can walk in any direction: arrows, WASD or drag to walk, Space or a tap to take hold of something, or to jump when there is nothing in reach. If the hawk comes, jump close to it to frighten it off. Out in the dark, follow what your lantern shows you.
 
 By day a stumble only slows him down. Once night falls, his lantern lasts five. Where the path divides, choose a way, or the wind will choose for you.
 
