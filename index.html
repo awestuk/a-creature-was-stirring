@@ -1059,7 +1059,7 @@ function townLife(dt){galeLook(dt);thiefLife(dt);const g=G,d=g.d,t=g.t,near=Math
   const k=sat((g.struckT!=null?t-g.struckT:g.struck?9:0)/1.2);hands[0].rotation.z=(1-k)*.21;hands[1].rotation.z=-5*Math.PI/6+(1-k)*.02;GREAT.lights.scale.setScalar(1);
   if(!g.struck&&d>SQUARE.in-3&&g.mode!='title'){g.struck=1;g.struckT=t;snd?.strike(2)}if(!g.struck)g.struckT=null}
  friends.forEach((f,i)=>{if(Math.abs(f.at-d)>75)return;f.position.y=H(f.position.x,-f.at)+Math.abs(Math.sin(t*4+i))*.06;f.hl.visible=true;if(!f.done&&g.mode=='run'&&d>f.at-1.2&&d<f.at+3){f.done=1;snd?.tone(880,.07,1.2);snd?.tone(1318,.05,1.4,.12);if(!i)say('The voles have come out to light your way.',3.4)}});
- if(snd){const w=sm(125,18,Math.abs(d-SQUARE.at))*(g.mode=='run'||g.mode=='clear'?1:0);snd.choir.g.setTargetAtTime(w*(g.helped2?1-.94*sm(SQUARE.at+5,SQUARE.at+34,d):1)*(g.helped2||g.clr&&g.cp>=3?1:.62),AC.currentTime,.3);if(w>.004&&AC.state=='running')snd.sing(g.helped2||g.clr&&g.cp>=3)}}
+ if(snd){const w=(g.helped2&&d>SQUARE.at?lerp(1,.72,sm(SQUARE.at+10,SQUARE.at+50,d))*(1-(g.nt||0)):sm(125,18,Math.abs(d-SQUARE.at)))*(g.mode=='run'||g.mode=='clear'?1:0);snd.choir.g.setTargetAtTime(w*(g.helped2||g.clr&&g.cp>=3?1:.62),AC.currentTime,.3);if(w>.004&&AC.state=='running')snd.sing(g.helped2||g.clr&&g.cp>=3)}}
 
 
 
@@ -1383,11 +1383,11 @@ function audio(){if(AC){AC.resume();return}try{AC=new(window.AudioContext||webki
 // what the weather and the music are doing, every frame
 function mix(F,hw,rain,d){const g=G,n=AC.currentTime,L=snd.lp,m=snd.music,to=(p,v,k=.4)=>p?.setTargetAtTime(v,n,k),friends=(g.helped?1:0)+(g.helped2?1:0)+(g.helped3?1:0),near=sm(125,18,Math.abs(d-SQUARE.at)),home=g.mode=='done'?1:sm(END-14,END+1,d);
  to(L.wind,(.16+F*.42+(g.gt>0?.2:0))*(1-.6*home));to(L.howl,hw*(.42+.3*g.gust)*(1-.7*home));to(L.rain,rain*.34);to(L.hearth,home*.5*(1-.65*(g.mode=='done'?g.shut||0:0)),.8);to(L.brook,.5*Math.max(...BROOKS.map(q=>sm(26,3,Math.max(0,q.a-d,d-q.b)))),.3);
- const st=snd.storm,wild_=['run','home','clear','out'].includes(g.mode)&&g.helped2?sm(SQUARE.at+5,SQUARE.at+22,d)*(1-sm(END-20,END-2,d)):0;
+ const st=snd.storm,wild_=['run','home','clear','out'].includes(g.mode)&&g.helped2?(g.nt||0)*(1-sm(END-20,END-2,d)):0;
  if(st){if(wild_>0&&!st.on){st.on=1;if(d<L3+30&&!g.helped3)st.el.currentTime=0;st.el.play().catch(()=>{})}else if(!wild_&&st.on&&st.g.value<.004){st.on=0;st.el.pause()}to(st.g,wild_*(g.mode=='out'?.14:g.mode=='clear'?.24:.58+.1*sm(L3,L3+120,d)+.24*sm(L4,END-40,d)),g.mode=='clear'?1.4:.7)}
  if(snd.cs){to(snd.cs.f,g.mode=='done'?lerp(12000,1500,g.shut||0):12000,.3);if(g.mode!='done'){to(snd.cs.k,0,.25);snd.cs.s.stop(n+1.2);snd.cs=null}}
  const danger=hunt.now||raid.ph=='come'||raid.ph=='seize'||raid.ph=='away'?.5:1;
- to(m.g,(g.mode=='out'||g.lost?.12:g.mode=='done'?g.endT>33?.3:0:(.56+.06*friends)*(1-near)*danger*(1-.4*hw)*(1-wild_)),g.mode=='done'?.7:1.2);to(m.f,g.mode=='done'?700:Math.min(16000,5200*2**(friends*.55)),2)}
+ to(m.g,(g.mode=='out'||g.lost?.12:g.mode=='done'?g.endT>33?.3:0:(.56+.06*friends)*(1-(g.helped2&&d>SQUARE.at&&d<L3+40?1:near))*danger*(1-.4*hw)*(1-wild_)),g.mode=='done'?.7:1.2);to(m.f,g.mode=='done'?700:Math.min(16000,5200*2**(friends*.55)),2)}
 const setMute=m=>{muted=m;$('mute').textContent=m?'Sound on':'Sound off';if(snd)snd.out.gain.setTargetAtTime(m?0:.8,AC.currentTime,.05)};
 
 /* ---------- the sheep are dressed for it: a holly wreath, and a bell to hear them by ---------- */
