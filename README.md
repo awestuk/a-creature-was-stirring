@@ -27,7 +27,7 @@ Then go to <http://localhost:8000>. It needs an internet connection, because thr
 
 In a clearing he stops and can walk in any direction: arrows, WASD or drag to walk, Space or a tap to take hold of something, or to jump when there is nothing in reach. If the hawk comes, jump close to it to frighten it off. If it flies away with your tree, you start again. Out in the dark, follow what your lantern shows you.
 
-In the wood a stumble only slows him down. After the first clearing his lantern lasts five (for a while, a friend will relight one now and then), and if it goes out you go back to the last great kindness you did. If a hawk or an owl comes, get under cover, or jump and jump again in the air to startle it when there is none. Cross the brooks on the stones. Where the path divides, choose a way, or the wind will choose for you.
+In the wood a stumble only slows him down. After the first clearing his lantern lasts five (for a while, a friend will relight one now and then), and if it goes out you go back to the last place you reached: the robin, the square, the edge of the town or the reindeer. If a hawk or an owl comes, get under cover, or jump and jump again in the air to startle it when there is none. Cross the brooks on the stones. Where the path divides, choose a way, or the wind will choose for you.
 
 ## How it is made
 
