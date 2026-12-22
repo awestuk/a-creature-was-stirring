@@ -10,13 +10,13 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 ## The journey
 - Six stretches (`LEGS`): leaving the wood, the open field, dusk, the town, night, the last field. Out in the fields, each is faster and more crowded than the one before.
 - `fury(d)` is the one curve behind the weather. It rises from a breeze through driving rain and sleet to a blizzard, peaks on the last field, and drops only among the houses and in the lee of the oak. Wind, sound, visibility, lantern flicker and gust strength all follow it.
-- He speeds up over 30 seconds of clean running, by up to 36% (`QUICKEST`, `STRIDE`). A stumble resets it.
+- He speeds up over 30 seconds of clean running, by up to 36% (`QUICKEST`, `STRIDE`; the earlier stretches start quicker and gain less, set by `q` in `LEGS`). A stumble resets it.
 
 ## Stumbles
 - Until he leaves the town a stumble only slows him, and the lantern's flames are not shown.
 - From nightfall each stumble dims the lantern. Five put it out (`STUMBLES`).
 - Carrying on resumes at the same spot with a fresh lantern and the next few yards cleared.
-- The last field is the exception. He enters it with at least three flames, and if the lantern goes out there he starts again from the wood.
+- The reindeer is the last safe place. He leaves her with a full lantern, and after that no flame ever comes back. If it goes out he starts again from just past her, not from the wood.
 - Brambles count as stumbles. Blown leaves only bat at him.
 
 ## Forks
@@ -26,7 +26,9 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 
 ## Hunters
 - A hawk three times by day and an owl twice after dark (`HUNTS`).
-- The shadow finds him, follows him, then commits. He escapes under the dock leaves, or by sidestepping once it commits. Being caught is one stumble.
+- The shadow finds him, follows him, then commits. Being caught is one stumble.
+- Three kinds, dealt afresh each journey (`setHunts`): a run of dock leaves, a hollow log, or open ground with nowhere to hide. By day there is one of each in any order, and at night two different ones.
+- On open ground a second jump in mid-air startles it away. Sidestepping once it commits works everywhere, and on open ground it commits sooner to leave time.
 
 ## Home
 - A furnished room seen through the open door, with three mice waiting. He goes in, the tree comes off his back and is lit, and the carol plays. The last words are "Home. Merry Christmas". There is no score.
@@ -52,7 +54,7 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 
 ### The lost reindeer (`FOLD`, in the night field)
 - A calf is stuck in one of four snowdrifts, a different one each journey (`SPOTS`). Her mother calls from a stone wall, with bells on her collar.
-- The calf's hoofprints lead away from her mother. They only come up in his lantern light, and then stay. The wind has filled a few.
+- The calf's hoofprints lead away from her mother. They come up one after another, always a few strides ahead of him, and then stay.
 - He digs her out, then leads her back. She keeps to his light: when the flame dips she needs him close, and if he runs ahead she stops until he comes back for her.
 - Her mother has antlers because female reindeer keep theirs through winter.
 - The storm eases a little in the hollow, and the owls wait until he is well past it.
@@ -69,7 +71,7 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 - He leaves a trail of pawprints.
 
 ## Kindness returned
-- On the last field two voles wait with lanterns. Each gives him back one flame.
+- On the last field two voles wait with lanterns. They light his way, but give back no flames.
 
 ## Next
 - Perhaps a third kindness in the night fields: a lost lamb led back to its wall.

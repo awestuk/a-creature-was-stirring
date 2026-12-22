@@ -1,4 +1,4 @@
-# A tree for home
+# A Creature Was Stirring
 
 A small 3D Christmas game for the browser. A field mouse in a red scarf has found the right tree, and now he has to carry it home across the winter fields before the light goes.
 
@@ -23,7 +23,7 @@ Then go to <http://localhost:8000>. It needs an internet connection, because thr
 
 In a clearing he stops and can walk in any direction: arrows, WASD or drag to walk, Space or a tap to take hold of something, or to jump when there is nothing in reach. If the hawk comes, jump close to it to frighten it off. Out in the dark, follow what your lantern shows you.
 
-By day a stumble only slows him down. Once night falls, his lantern lasts five. Where the path divides, choose a way, or the wind will choose for you.
+By day a stumble only slows him down. Once night falls, his lantern lasts five. If a hawk or an owl comes, get under cover, or jump and jump again in the air to startle it when there is none. Where the path divides, choose a way, or the wind will choose for you.
 
 ## How it is made
 

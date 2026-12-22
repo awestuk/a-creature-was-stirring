@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>A tree for home</title>
-<meta name="claude:search" content="A three-minute 3D Christmas running game. A field mouse in a red scarf carries a little fir tree home across winter fields, jumping branches and stones and steering through wind, rain and snow. Drawn like a hand-tinted Victorian book plate that turns into lantern-lit scraperboard at night.">
+<title>A Creature Was Stirring</title>
+<meta name="claude:search" content="A four-minute 3D Christmas running game. A field mouse in a red scarf carries a little fir tree home across winter fields, jumping branches and stones and steering through wind, rain and snow. Drawn like a hand-tinted Victorian book plate that turns into lantern-lit scraperboard at night.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
@@ -34,7 +34,7 @@ button:focus-visible{outline:2px solid var(--spot);outline-offset:-3px}
 <div id="hud" role="status" hidden></div>
 <div id="tools"><button id="pause" hidden>Pause</button><button id="mute">Sound off</button></div>
 <div id="line" aria-live="polite"></div>
-<div id="card" class="title"><h1>A tree for home</h1><p>Loading the field…</p></div>
+<div id="card" class="title"><h1>A Creature Was Stirring</h1><p>Loading the field…</p></div>
 <script type="module">
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 T.ColorManagement.enabled=false;
@@ -116,9 +116,9 @@ precision highp float;
 layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;layout(location=2) out vec4 o2;
 in vec3 vC,vN,vW,vL;in vec2 vH;in vec3 vM;in float vD;
 uniform vec2 uR;uniform float uT,uPx,uNight,uSnow,uLanI;uniform vec3 uLan,uTop,uHor;uniform float uStorm,uThick;uniform vec3 uHome,uDrift;uniform vec4 uHawk;uniform vec4 uSh[14];
-float nt;vec3 Tp,Hz;
+float nt,lineMin=1e-6;vec3 Tp,Hz;
 float hatch(float h,float dark){
- float fw=max(fwidth(h),1e-6),l=log2(1./(fw*uPx)),fl=floor(l),t=smoothstep(.25,1.,l-fl);
+ float fw=max(fwidth(h),lineMin),l=log2(1./(fw*uPx)),fl=floor(l),t=smoothstep(.25,1.,l-fl);
  float v=h*exp2(fl+1.),s=1./(fw*exp2(fl+1.)),odd=mod(floor(v),2.);
  float w=clamp(dark,0.,1.)*2.*s/(1.+t)*mix(1.,t,odd);
  float d=abs(fract(v)-.5)*s;
@@ -149,6 +149,7 @@ void main(){
 #ifdef GROUND
  vec2 hq=vW.xz-uHome.xz;if(length(hq)<2.1||abs(hq.x)<.62&&hq.y>0.&&hq.y<3.12)discard;
  float ee=.02;n=normalize(vec3(H(vW.xz-vec2(ee,0))-H(vW.xz+vec2(ee,0)),2.*ee,H(vW.xz-vec2(0,ee))-H(vW.xz+vec2(0,ee))));
+ lineMin=.16*vD/uR.y;
  float g=fbm(vW.xz*vec2(1.5,.8));
  vec3 earth=mix(vec3(.58,.47,.33),vec3(.76,.68,.46),g);
  earth=mix(earth,vec3(.74,.63,.45),smoothstep(1.4,.7,lane(vW.xz)+g*.6));
@@ -202,6 +203,7 @@ void main(){
  if(glow<-.5){vec3 rp=vW-uHome,f1=vec3(-.75,.45,.35)-rp,f2=vec3(.15,1.5,1.)-rp,f3=vec3(.1,1.1,3.4)-rp;float d1=length(f1),d2=length(f2),fk=.88+.12*sin(uT*9.)*sin(uT*5.3);
   tone=(.2+1.1*fk*max(dot(n,f1/d1),0.)/(1.+d1*d1*.9)+.95*max(dot(n,f2/d2),0.)/(1.+d2*d2*.45)+.28*max(dot(n,normalize(f3)),0.))*mix(1.,lum,.7);
   warm=1.3;fog=0.;float fa=smoothstep(15.,30.,vD);if(fa>noise(gl_FragCoord.xy/uPx*.8)+.02){id=36.;tone=1.25;warm=1.;alb=vec3(1.,.83,.52);}}
+ if(id==43.){tone=nt>.5?0.:.12;warm=0.;}
  if(id==79.||abs(id-16.9)<.05){float gl=smoothstep(.9,.97,dot(n,normalize(V+vec3(-.25,.45,0.))));tone=gl*1.3;warm*=.15;}
  if(glow>.0){warm=glow;tone=1.25;}
  if((abs(id-29.5)<.1||id==49.)&&vD<4.3+(noise(gl_FragCoord.xy/uPx*.22)-.5)*1.5)discard;
@@ -422,11 +424,11 @@ const gustLines=many(9,()=>{const L=R(3.4,1.8),pts=many(16,i=>[0,i/15*L,0]).map(
 
 /* ---------- the journey ---------- */
 const LEGS=[
- {name:'Leaving the wood',len:165,v:5.8,gap:10,kinds:'twig stone twig stone',gust:0},
- {name:'The open field',len:245,v:6.1,gap:9.4,kinds:'puddle bramble stone boulder twig puddle bramble',gust:10},
- {name:'Dusk',len:200,v:6.4,gap:8.6,kinds:'drift bramble ice boulder stone drift twig ice',gust:7.5},
+ {name:'Leaving the wood',len:165,v:6.8,q:0.16,gap:10,kinds:'twig stone twig stone',gust:0},
+ {name:'The open field',len:245,v:6.8,q:0.22,gap:9.4,kinds:'puddle bramble stone boulder twig puddle bramble',gust:10},
+ {name:'Dusk',len:200,v:6.9,q:0.26,gap:8.6,kinds:'drift bramble ice boulder stone drift twig ice',gust:7.5},
  {name:'The town',len:165,v:6.4,gap:8.8,kinds:'parcel barrel walker sledge ice parcel barrel walker',gust:0},
- {name:'Night',len:265,v:6.7,gap:8.2,kinds:'boulder drift ice bramble twig stone drift ice boulder twig',gust:6},
+ {name:'Night',len:265,v:6.9,q:0.32,gap:8.2,kinds:'boulder drift ice bramble twig stone drift ice boulder twig',gust:6},
  {name:'The last field',len:170,v:7.2,gap:7.6,kinds:'boulder drift bramble ice twig drift boulder stone twig',gust:4.6}];
 let acc=0;for(const l of LEGS){l.at=acc;acc+=l.len}const END=acc;LEGS[0].at=START;LEGS[0].len-=START;
 const legAt=d=>{let i=0;while(i<LEGS.length-1&&d>=LEGS[i+1].at)i++;return i};
@@ -441,7 +443,7 @@ function lay(){course.length=0;let q=1225;const rr=()=>(q=(q*48271)%2147483647)/
  LEGS.forEach((l,li)=>{if(!l.gap)return;const ks=l.kinds.split(' ');let d=l.at+(li?9:24);while(d<l.at+l.len-(li>4?25:5)){if(!FORKS.some(([a,b])=>d>a-7&&d<b+1))put(d,li,ks,0);d+=l.gap*(.86+rr()*.36)}});
  FORKS.forEach(([a,b],i)=>{for(const s of[-1,1]){const easy=kind[i]==s;for(let d=a+BEND+3+rr()*3;d<b-BEND+4;d+=LEGS[[1,2,4][i]].gap*(easy?1.02:.72)*(.9+rr()*.25))put(d,[1,2,4][i],WAYS[i][s<0?0:1].split(' '),s,easy,!easy)}});
  for(let d=START+26;d<END-24;d+=lerp(13,7,fury(d))*(.6+rr()*.8))course.push({k:'leaf',d,x:(rr()-.5)*3,s:off(d)>1.5?rr()<.5?-1:1:0,a:rr()});
- for(let i=course.length;i--;)if(course[i].d>GLADE.at-14&&course[i].d<GLADE.at+13||course[i].d>SQUARE.at-15&&course[i].d<SQUARE.at+12||course[i].d>FOLD.in-6&&course[i].d<FOLD.at+11||course[i].d>712&&course[i].d<725||HUNTS.some(h=>course[i].d>h.at-9&&course[i].d<h.at+4.5)||course[i].d>634&&course[i].d<645)course.splice(i,1);course.push({k:'cat',d:640,x:1.15,s:0,a:-.35})}
+ for(let i=course.length;i--;)if(course[i].d>GLADE.at-14&&course[i].d<GLADE.at+13||course[i].d>SQUARE.at-15&&course[i].d<SQUARE.at+12||course[i].d>FOLD.in-6&&course[i].d<FOLD.at+11||course[i].d>712&&course[i].d<725||HUNTS.some(h=>course[i].d>h.at-9&&course[i].d<h.at+9)||course[i].d>634&&course[i].d<645)course.splice(i,1);course.push({k:'cat',d:640,x:1.15,s:0,a:-.35})}
 const WAYS=[['twig stone twig stone','puddle bramble puddle stone boulder'],['drift stone twig drift','boulder bramble stone drift'],['twig drift boulder twig','stone drift boulder stone']];
 
 /* ---------- home: a lit door in the roots of an oak ---------- */
@@ -629,16 +631,30 @@ const HAWK=fowl({c:'#a0673f',pale:'#ead9b8',tip:'#4c3a2f',id:47,L:2.7,ch:.98}),O
 // cover: a run of old dock leaves bowed over one side of the path
 const dock=(()=>{const l=[];for(let i=0;i<9;i++){const z=2.9-i*.72,s=i%2?1:-1;let a=null;for(let k=0;k<=9;k++){const u=k/9*2.75,p=[s*(1.02-(1-Math.cos(u))*.96),Math.sin(u*.62)*1.72,z+k*.03];if(a)l.push(limb(a,p,.05-.003*k,.05-.003*k,'#7a5d3a',{id:49,seg:5}));a=p}
   l.push(ball([s*.2,1.68,z],[.98,.07,.62],i%3?'#8d8047':'#a06d3a',{id:29.5,r:[.06,.2*s,s*-.34],h:[2,3]}),ball([s*.93,.98,z+.12],[.09,.72,.5],i%3?'#8d8047':'#9a7440',{id:29.5,r:[.05,0,s*.24],h:[2,3]}))}return merge(l)})();
-for(const h of HUNTS){h.c=1;h.m=mark(dock,h.at-.6,0)}
+// or a hollow log, lying along the path
+const log=(()=>{const l=[],bark=(p,r,a,b,c)=>part(new T.CylinderGeometry(a,b,5.6,20,8,true),c,{m:M(p,[1.571,0,r]),id:29.5,h:[2.4,7],j:.05});
+ l.push(bark([0,.74,0],0,1.02,1.12,'#8a6a49'),bark([0,.74,0],.3,.86,.94,'#5d4630'));
+ for(const s of[-1,1]){const r=s>0?1.12:1.02,i=s>0?.94:.86;l.push(part(new T.RingGeometry(i,r,22,2),'#d9b985',{m:M([0,.74,s*2.8]),id:49,h:[5,1]}))}
+ for(const[z,a,q]of[[1.3,.75,.6],[-.7,-.95,.75],[-1.9,.35,.45]])l.push(limb([Math.sin(a)*1,.74+Math.cos(a)*1,z],[Math.sin(a)*(1.1+q),.74+Math.cos(a)*(1.1+q),z-.25],.13,.09,'#7b5d3f',{id:49,seg:7}));
+ for(let i=0;i<5;i++)l.push(ball([(i%2?1:-1)*(1.02+.05*i%2),.32+.13*(i%3),2.1-i*.42],[.2,.045,.17],'#d8a35d',{id:49}));return merge(l)})();
+for(const h of HUNTS){h.c=1;h.leaves=mark(dock,h.at-.6,0);h.log=mark(log,h.at-.6,0)}
 const hunt={now:null,u:0,x:0,z:0,lock:0};
-function setHunts(at=0){for(const h of HUNTS){h.c=Math.random2()<.5?-1:1;h.done=h.at-RUNUP<at-1;h.m.position.x=h.c*1.02;h.m.position.y=H(h.c,-h.at)}hunt.now=null}
-const covered=h=>Math.abs(G.x-h.c*1.02)<.72;
+function setHunts(at=0){for(const h of HUNTS){h.c=Math.random2()<.5?-1:1;h.done=h.at-RUNUP<at-1}
+ const deal=()=>{const a=['leaves','log','open'];for(let i=2;i;i--){const j=Math.floor(Math.random2()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},k=[...deal(),...deal()];   // by day one of each, in any order; two different ones at night
+ HUNTS.forEach((h,i)=>{h.k=hunt.only||k[i];for(const q of['leaves','log'])h[q].position.set(h.c*1.02,h.k==q?H(h.c,-h.at):-60,-h.at+.6)});hunt.now=null;hunt.flee=0}
+const covered=h=>h.k!='open'&&Math.abs(G.x-h.c*1.02)<.72;
+const h_=()=>{hunt.now.owl?snd?.hoot():snd?.cry(1);snd?.puff(700,.35,.35);if(!hunt.told3){hunt.told3=1;say('That startled it.',2.4)}};
 function stalk(dt){const g=G;let h=hunt.now;
- if(!h&&g.mode=='run'){h=HUNTS.find(h=>!h.done&&g.d>h.at-RUNUP&&g.d<h.at-8);if(h){hunt.now=h;hunt.x=g.x+6;hunt.lock=0;hunt.beat=0;hunt.cry=0;h.owl?snd?.hoot():snd?.cry();if(!hunt['told'+(h.owl||0)]){say(h.owl?'The owl is hunting too. Watch for its shadow.':'A hawk. Get clear of its shadow, or under the leaves.',4.2);hunt['told'+(h.owl||0)]=1}}}
+ if(!h&&g.mode=='run'){h=HUNTS.find(h=>!h.done&&g.d>h.at-RUNUP&&g.d<h.at-8);if(h){hunt.now=h;hunt.x=g.x+6;hunt.lock=0;hunt.beat=0;hunt.cry=0;h.owl?snd?.hoot():snd?.cry();hunt.flee=0;hunt.hop=0;const who=h.owl?'An owl':'A hawk',key=h.k+(h.owl||0),T_=tapping();
+  if(h.k=='open')say(hunt.told2?`${who}, and nowhere to hide.`:`${who}, and nowhere to hide. ${T_?'Tap to jump, and again in the air,':'Jump, and again in the air,'} to startle it.`,hunt.told2?3:4.6),hunt.told2=1;
+  else if(!hunt[key]){say(h.k=='log'?`${who}. Get into the hollow log, or clear of its shadow.`:`${who}. Get under the leaves, or clear of its shadow.`,4.2);hunt[key]=1}}}
  if(!h){U.uHawk.value.w=0;hunter.visible=false;return}
  const u=hunt.u=(g.d-(h.at-RUNUP))/RUNUP;if(g.mode!='run'&&u<1){hunt.now=null;h.done=1;return}
+ // startled: it throws itself back, up and away
+ if(hunt.flee>0){hunt.flee+=dt;const q=sat((hunt.flee-.01)/1.15),b=hunt.from,s=hunt.dir;hunter.position.set(b.x+s*q*6,b.y+.5*Math.sin(Math.min(1,q*3)*1.571)+q*q*7,b.z-g.v*(hunt.flee)-q*5);hunter.rotation.set(lerp(.75,.1,q),Math.PI*(1-q)*1+s*-.9*q,s*-.5*Math.sin(q*3.14),'YXZ');
+  (h.owl?OWL:HAWK).ws.forEach(([w,s])=>{w.rotation.z=s*(.3+.85*Math.sin(hunt.flee*(h.owl?17:23)));w.rotation.y=0});U.uHawk.value.w=.8*(1-sat(q*2.5));hunter.visible=q<1;if(q>=1){hunt.now=null;hunt.flee=0;hunt.lock=0}return}
  // the shadow finds him, follows him, and at the last moment commits
- if(u<.87)hunt.x=ease(hunt.x,g.x,dt,u<.45?1.5:4.2);else if(!hunt.lock){hunt.lock=1;snd?.stoop();if(!h.owl)snd?.cry(1)}
+ if(u<(h.k=='open'?.8:.87))hunt.x=ease(hunt.x,g.x,dt,u<.45?1.5:4.2);else if(!hunt.lock){hunt.lock=1;snd?.stoop();if(!h.owl)snd?.cry(1)}
  if(u>.4&&u<1){hunt.beat-=dt;if(hunt.beat<0){hunt.beat=lerp(.62,.3,u);snd?.tone(56,.16,.16);snd?.tone(50,.11,.16,.13)}}
  const z=-g.d,dive=sm(.86,1,u),gone=sat((u-1)/.42),near=sm(.42,.62,u),t=g.t,gx=hunt.x;
  const hx_=lerp(gx+Math.sin(t*1.25+1)*7*(1-near),gx,near),hy=H(gx,z)+lerp(lerp(4.7,3.25,near),.95,dive*dive),hz=z-lerp(lerp(24,12.5,near),.25,dive);
@@ -910,7 +926,7 @@ function townLife(dt){galeLook(dt);const g=G,d=g.d,t=g.t,near=Math.abs(d-SQUARE.
   const beat=t*Math.PI/.8;choir.forEach((m,i)=>{m.position.y=.56+Math.abs(Math.sin(beat+i*.3))*.035;m.rotation.z=.05*Math.sin(beat*.5+i)});singers.forEach((m,i)=>{m.rotation.set(0,m.r0,.025*Math.sin(beat*.5+i*.8));m.position.y=m.y0+Math.abs(Math.sin(beat*.5+i*.4))*.04});
   const k=sat((g.struckT!=null?t-g.struckT:g.struck?9:0)/1.2);hands[0].rotation.z=(1-k)*.21;hands[1].rotation.z=-5*Math.PI/6+(1-k)*.02;GREAT.lights.scale.setScalar(1);
   if(!g.struck&&d>SQUARE.in-3&&g.mode!='title'){g.struck=1;g.struckT=t;snd?.strike(5)}if(!g.struck)g.struckT=null}
- friends.forEach((f,i)=>{if(Math.abs(f.at-d)>75)return;f.position.y=H(f.position.x,-f.at)+Math.abs(Math.sin(t*4+i))*.06;f.hl.visible=true;if(!f.done&&g.mode=='run'&&d>f.at-1.2&&d<f.at+3){f.done=1;snd?.tone(880,.07,1.2);snd?.tone(1318,.05,1.4,.12);if(g.left<STUMBLES){g.left++;hud()}if(!i)say('The voles have come out to light your way.',3.4)}});
+ friends.forEach((f,i)=>{if(Math.abs(f.at-d)>75)return;f.position.y=H(f.position.x,-f.at)+Math.abs(Math.sin(t*4+i))*.06;f.hl.visible=true;if(!f.done&&g.mode=='run'&&d>f.at-1.2&&d<f.at+3){f.done=1;snd?.tone(880,.07,1.2);snd?.tone(1318,.05,1.4,.12);if(!i)say('The voles have come out to light your way.',3.4)}});
  if(snd){const w=sm(125,18,Math.abs(d-SQUARE.at))*(g.mode=='run'||g.mode=='clear'?1:0);snd.choir.g.setTargetAtTime(w*(g.helped2||g.clr&&g.cp>=3?1:.62),AC.currentTime,.3);if(w>.004&&AC.state=='running')snd.sing(g.helped2||g.clr&&g.cp>=3)}}
 
 
@@ -929,7 +945,7 @@ function deer(big){const C='#b79c80',D='#80674f',P='#f0e6d2',l=[ball([0,0,0],[.2
  g.legs=[[-1,1],[1,1],[-1,-1],[1,-1]].map(([x,z])=>{const q=new T.Group();q.position.set(x*.11,-.12,z*.27);g.add(q);add(L,q);return q});g.head=h;scene.add(g);g.visible=false;return g}
 const calf=deer(0),doe=deer(1);Object.assign(calf,{x:0,z:0,h:0,s:1.12,up:0,hop:0});Object.assign(doe,{x:FOLD.ex,z:-FOLD.ed,h:1.1,s:1.9});
 const SPOTS=[[4.9,948.4],[-2.3,950.9],[1.7,951.3],[5.6,944.6]],humps=SPOTS.map(([x,d],i)=>{const m=add(merge([ball([0,0,0],[1,.8,.85],'#f4f4f6',{id:29,h:[1.5,3]}),ball([.7,-.12,.25],[.6,.45,.5],'#f4f4f6',{id:29,h:[1,2]}),ball([-.62,-.1,-.2],[.62,.5,.55],'#f4f4f6',{id:29,h:[1,2]})]));m.position.set(x,H(x,-d),-d);m.rotation.y=i*1.7;m.visible=false;return{m,x,z:-d,k:1,want:1}});
-const hoofG=merge([-1,1].map(s=>part(new T.CircleGeometry(1,14),'#8e95a8',{m:M([s*.055,0,0],[-1.571,0,s*-.16],[.042,.1,1]),id:44}))),hoofs=many(64,()=>{const m=add(hoofG,scene,conform);m.visible=false;return m});
+const hoofG=(()=>{const l=[],o={id:43},C='#8e95a8',flat=[-1.571,0,0];for(const s of[-1,1]){const p=new T.Shape();p.moveTo(s*.012,.085);p.bezierCurveTo(s*.05,.12,s*.105,.075,s*.1,0);p.bezierCurveTo(s*.095,-.07,s*.05,-.125,s*.016,-.15);p.bezierCurveTo(s*.034,-.07,s*.034,.01,s*.012,.085);l.push(part(new T.ShapeGeometry(p,10),C,{m:M([0,0,0],flat),...o}),part(new T.CircleGeometry(1,10),C,{m:M([s*.07,0,-.165],[-1.571,0,s*.5],[.017,.03,1]),...o}))}return merge(l)})(),hoofs=many(64,()=>{const m=add(hoofG,scene,conform);m.visible=false;return m});
 {const l=[],st=(x,y,d,a)=>l.push(bx([x,H(x,-d)+y,-d],[R(.62,.42),R(.3,.22),R(.46,.36)],R()>.5?'#8b8a86':'#a09a8f',28+R()*1.6,[R(.06,-.06),a+R(.12,-.12),R(.06,-.06)]));
  const wall=(x0,d0,x1,d1)=>{const n=Math.round(Math.hypot(x1-x0,d1-d0)/.5),a=Math.atan2(d1-d0,x1-x0);for(let r=0;r<4;r++)for(let i=0;i<=n;i++){const u=(i+(r%2)*.5)/n;if(u<=1&&!(r==3&&i%4==2))st(lerp(x0,x1,u),.1+r*.25,lerp(d0,d1,u),a)}for(let i=0;i<=n;i++){const u=i/n,x=lerp(x0,x1,u),d=lerp(d0,d1,u);l.push(ball([x,H(x,-d)+1.12,-d],[.36,.08,.27],'#f4f4f6',{id:29}))}};
  wall(-8,940.4,-7.8,945.2);wall(-7.7,945.3,-5.2,945.8);wall(-7.9,940.3,-6.6,939.9);
@@ -939,8 +955,8 @@ const flock={i:0,dig:0,seen:0,t:0,ph:'on',lost:0,calls:0,ew:2,dip:1,path:[]};
 function foldReset(done){const f=flock,i=Math.floor(Math.random2()*SPOTS.length),[x,d]=SPOTS[i];Object.assign(f,{i,dig:0,seen:0,t:0,ph:'on',lost:0,gone:0,calls:1,ew:2.4,dip:1,home:!!done});
  Object.assign(calf,done?{x:FOLD.ex+1.25,z:-FOLD.ed+.55,h:-1.9,up:1,hop:0}:{x,z:-d,h:2.6,up:0,hop:0});humps.forEach((q,k)=>{q.k=q.want=done&&k==i?.25:1});
  // her tracks: out of the fold, a wander, then to where she stuck; the wind has filled a few
- const s=[FOLD.ex+1.7,-FOLD.ed-.5],mx=(s[0]+x)/2,mz=(s[1]-d)/2,nx=-(-d-s[1]),nz=x-s[0],n=Math.hypot(nx,nz),w=(Math.random2()<.5?-1:1)*2.4,cl=p=>{p.x=Math.max(-2.6,Math.min(6,p.x));return p},c=new T.CatmullRomCurve3([V(s[0],0,s[1]),cl(V(lerp(s[0],mx,.55)+nx/n*w*.8,0,lerp(s[1],mz,.55)+nz/n*w*.8)),cl(V(lerp(mx,x,.4)-nx/n*w*.6,0,lerp(mz,-d,.4)-nz/n*w*.6)),V(x-(x-mx)/n*1.3,0,-d-(-d-mz)/n*1.3)]),L=c.getLength(),N=Math.min(hoofs.length,Math.floor(L/.27));f.path=c.getSpacedPoints(12);
- hoofs.forEach((m,k)=>{m.on=k<N&&!(k%13>10);m.k=done?1:0;if(k>=N)return;const u=k/N,p=c.getPointAt(u),a=c.getTangentAt(u),o=(k%2?1:-1)*.13;m.position.set(p.x+a.z*o,0,p.z-a.x*o);m.rotation.y=Math.atan2(a.x,a.z)})}
+ const s=[FOLD.ex+1.7,-FOLD.ed-.5],mx=(s[0]+x)/2,mz=(s[1]-d)/2,nx=-(-d-s[1]),nz=x-s[0],n=Math.hypot(nx,nz),w=(Math.random2()<.5?-1:1)*2.4,cl=p=>{p.x=Math.max(-2.6,Math.min(6,p.x));return p},c=new T.CatmullRomCurve3([V(s[0],0,s[1]),cl(V(lerp(s[0],mx,.55)+nx/n*w*.8,0,lerp(s[1],mz,.55)+nz/n*w*.8)),cl(V(lerp(mx,x,.4)-nx/n*w*.6,0,lerp(mz,-d,.4)-nz/n*w*.6)),V(x-(x-mx)/n*1.3,0,-d-(-d-mz)/n*1.3)]),L=c.getLength(),N=f.n=Math.min(hoofs.length,Math.floor(L/.38));f.path=c.getSpacedPoints(12);
+ f.far=0;hoofs.forEach((m,k)=>{m.on=k<N;m.k=done?1:0;if(k>=N)return;const u=k/N,p=c.getPointAt(u),a=c.getTangentAt(u),o=(k%2?1:-1)*.13;m.position.set(p.x+a.z*o,0,p.z-a.x*o);m.rotation.y=Math.atan2(a.x,a.z)})}
 function call(x,z,big,v=1){if(!snd)return;const dx=x-G.wx,q=Math.hypot(dx,z+G.d),k=v/(1+q*.16),p=Math.max(-.85,Math.min(.85,dx/5));snd.grunt(big?118:255,k*(big?.14:.1),p,big?.5:.34);snd.jingle(k*(big?.03:.045),p,big)}
 function enter3(){const g=G;foldReset(0);Object.assign(g,{clr:2,mode:'clear',cp:0,ct:0,hold:-1,act:0,h:0,sx:0,sz:0,tug:0,pace:0,gt:0,gust:0,ice:0,kx:0,kz:0});hunt.now=null;world.back=0;prompt('A reindeer calf is lost in the dark.');call(FOLD.ex,-FOLD.ed,1,1.3);ui()}
 function search(dt){const g=G,Q=FOLD,f=flock,T_=tapping();g.ct+=dt;g.trip+=dt;g.safe=1;g.late=Math.min(.1,g.late+dt*.0028);g.squash=ease(g.squash,0,dt,9);g.gust=0;
@@ -974,10 +990,11 @@ function search(dt){const g=G,Q=FOLD,f=flock,T_=tapping();g.ct+=dt;g.trip+=dt;g.
  {let tx=null,tz,v=0;if(g.cp==2&&!f.lost&&g.ct>.7){const q=dl();if(q>1.15){tx=px;tz=pz;v=Math.min(2.05,(q-1)*3)}}else if(f.lost&&f.gone>1.6&&f.gone<4){[tx,tz]=[SPOTS[f.i][0],-SPOTS[f.i][1]];v=.7}else if(f.home){tx=doe.x+1.25;tz=doe.z+.55;v=Math.min(1.8,Math.hypot(tx-calf.x,tz-calf.z)*2.5)}
   calf.v=v;if(tx!=null){const a=tx-calf.x,c=tz-calf.z,q=Math.hypot(a,c)||1;if(q>.05){calf.x+=a/q*v*dt;calf.z+=c/q*v*dt}for(const m of humps)if(m.want>.3){const a=calf.x-m.x,c=calf.z-m.z,q=Math.hypot(a,c)||.01;if(q<1.25){calf.x=m.x+a/q*1.25;calf.z=m.z+c/q*1.25}}}
   const to=f.home?v<.3?[doe.x,doe.z]:[tx,tz]:v&&f.lost?[tx,tz]:[px,pz];calf.h+=wrapA(Math.atan2(to[0]-calf.x,to[1]-calf.z)-calf.h)*Math.min(1,dt*5)}
- if(g.cp==4&&Math.hypot(px-Q.px,pz+Q.pd)<.8){planted.visible=false;fir.visible=true;g.helped3=1;g.squash=1;f.dip=1;puff(12,1);snd?.puff(520,.25,.2);Object.assign(g,{mode:'run',v:1.4,safe:2.5,trip:9,gustAt:6,buf:0,steer:0,bell:12,x:Math.max(-1.7,Math.min(1.7,px)),from:[cam.position.clone(),world.look.clone()],bl:0,blT:2.4});prompt.s=null;ui();say('They will be warm now.',3.4)}
+ if(g.cp==4&&Math.hypot(px-Q.px,pz+Q.pd)<.8){planted.visible=false;fir.visible=true;g.helped3=1;g.left=STUMBLES;g.squash=1;f.dip=1;puff(12,1);snd?.puff(520,.25,.2);Object.assign(g,{mode:'run',v:1.4,safe:2.5,trip:9,gustAt:6,buf:0,steer:0,bell:12,x:Math.max(-1.7,Math.min(1.7,px)),from:[cam.position.clone(),world.look.clone()],bl:0,blT:2.4});prompt.s=null;ui();say('They will be warm now.',3.4)}
  world(dt)}
 function foldLife(dt){const g=G,t=g.t,f=flock,on=Math.abs(g.d-FOLD.at)<75&&g.mode!='done'&&g.mode!='title';doe.visible=on;calf.visible=on&&(flock.seen||flock.home||g.cp>=2&&g.clr==2);humps.forEach(m=>{m.m.visible=on;m.k=ease(m.k,m.want,dt,9);if(on)m.m.scale.set(1.05*(.75+.25*m.k),1.02*m.k,1.05*(.75+.25*m.k))});
- hoofs.forEach(m=>{if(!on||!m.on){m.visible=false;return}if(g.mode=='clear'&&g.cp>0&&Math.hypot(m.position.x-g.wx,m.position.z+g.d)<2.35)m.k=Math.min(1,m.k+dt*3.5);m.visible=m.k>.02;m.scale.setScalar(1.45*sm(0,1,m.k))});if(!on)return;
+ if(on&&g.mode=='clear'){let j=0;const hi=Math.min(f.n,Math.ceil(f.far)+3);for(let k=0;k<hi;k++){const p=hoofs[k].position;if(Math.hypot(p.x-g.wx,p.z+g.d)<1.7)j=k}f.far=Math.max(f.far,Math.min(f.n+1,f.far+dt*11,j+10))}
+ hoofs.forEach((m,k)=>{if(!on||!m.on){m.visible=false;return}if(f.far>k)m.k=Math.min(1,m.k+dt*5);m.visible=m.k>.02;m.scale.setScalar(1.3*(.6+.4*sm(0,1,m.k)))});if(!on)return;
  for(const s of[calf,doe]){s.hop=Math.max(0,(s.hop||0)-dt*1.1);s.run=(s.run||0)+dt*(s.v||0);const go=sat((s.v||0)*1.4),k=s.s,b=s==calf?s.up=ease(s.up,g.cp>=2&&g.clr==2||f.home?1:f.seen?.34:.12,dt,6):1;
   s.position.set(s.x,H(s.x,s.z)+(.86*b-(1-b)*.02)*k+Math.abs(Math.sin(s.hop*9))*.3*s.hop+go*Math.abs(Math.sin(s.run*4.6))*.07,s.z);s.rotation.set(go*.05*Math.sin(s.run*4.6),s.h,s==calf&&b<.9?.05*Math.sin(t*30)*(s.hop>0?1:.25):0);s.scale.setScalar(k);
   s.legs.forEach((q,i)=>q.rotation.x=go*.6*Math.sin(s.run*4.6+(i==0||i==3?0:3.14)));
@@ -1042,12 +1059,13 @@ function blown(o,ahead){const x=o.x+(o.s?o.s*off(o.d):0);const K=KINDS[o.k],v=K.
 function start(at=START,side=0){kind.forEach((_,i)=>kind[i]=Math.random2()<.5?-1:1);lay();setHunts(at);const past=at>GLADE.in-2?1:0;const past2=at>SQUARE.in-2?1:0;tangleReset(past);townReset(past2);const past3=at>FOLD.in-2?1:0;foldReset(past3);lan.visible=true;Object.assign(G,{helped:past,helped2:past2,helped3:past3,clr:0,ice:0,nt:null,late:0,cp:0,hold:-1,tug:0,jolt:0,blT:1.2,it:0,s1:0,s2:0,from:null,pick:0,told:0,howl:0,mode:'run',d:at,x:0,vx:0,y:0,vy:0,v:3,left:STUMBLES,trip:9,safe:2,steer:0,buf:0,leg:-1,gust:0,gt:0,gustAt:7,endT:0,pace:0,side,cc:side*off(at)});bot=false;paused=false;homeTree.visible=false;fir.visible=true;mouse.visible=true;audio();ui()}
 // carry on from exactly where he stopped, with the ground just ahead cleared
 function begin(){start();if(calm)return;Object.assign(G,{mode:'intro',v:0,ph:.6});ui()}
-function relight(){if(G.d>=LEGS[5].at)return start();if(hunt.now){hunt.now.done=1;hunt.now=null}for(const h of HUNTS)if(h.at>G.d-1&&h.at-G.d<14)h.done=1;for(const o of course)if(o.d>G.d-2&&o.d<G.d+11)o.gone=1;Object.assign(G,{mode:'run',vx:0,y:0,vy:0,v:1,left:STUMBLES,trip:9,safe:2.2,buf:0,gust:0,gt:0,gustAt:6,endT:0,pace:0});bot=false;paused=false;audio();snd?.puff(1800,.12,.3);ui()}
+function relight(){if(G.helped3){start(FOLD.pd+1);G.leg=4;say('A fresh light. Try again.',3);return}if(hunt.now){hunt.now.done=1;hunt.now=null}for(const h of HUNTS)if(h.at>G.d-1&&h.at-G.d<14)h.done=1;for(const o of course)if(o.d>G.d-2&&o.d<G.d+11)o.gone=1;Object.assign(G,{mode:'run',vx:0,y:0,vy:0,v:1,left:STUMBLES,trip:9,safe:2.2,buf:0,gust:0,gt:0,gustAt:6,endT:0,pace:0});bot=false;paused=false;audio();snd?.puff(1800,.12,.3);ui()}
 const say=(t,s=3.4)=>{$('line').textContent=t;$('line').classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>$('line').classList.remove('on'),s*1000)};
 function hit(o){puff(16,1.6,o.k=='puddle'?'water':o.k=='drift'?'snow':undefined);o.hit=1;G.trip=0;G.pace=0;G.safe=1.9;G.v*=.35;if(!bot||G.mode=='run'){if(dark_())G.left--;hud()}
  snd?.puff(o.k=='puddle'?1300:o.k=='drift'?700:190,.5,.35,'lowpass');snd?.tone(82,.22,.25);
  if(G.left<=0){G.mode='out';G.endT=0;setTimeout(ui,1500)}}
-function think(){steerClear();const h=hunt.now;if(h&&hunt.u>.4&&hunt.u<1.03){const w=h.c*1.02-G.x;G.steer=game.brave?0:Math.abs(w)>.2?Math.sign(w):0}}
+function think(){steerClear();const h=hunt.now;if(h&&h.k=='open'){if(game.brave)G.steer=game.brave==2&&hunt.lock?(G.x<hunt.x?-1:1):0;else if(hunt.u>.62&&hunt.u<1&&!hunt.flee&&(G.y<=0||G.vy<3))G.buf=.05}
+ else if(h&&hunt.u>.4&&hunt.u<1.03){const w=h.c*1.02-G.x;G.steer=game.brave?0:Math.abs(w)>.2?Math.sign(w):0}}
 function steerClear(){const f_=forkAt(G.d+3);if(f_>=0&&!G.side&&G.d<FORKS[f_][0]+12){G.steer=botWay||kind[f_];return}   // plays the title scene, and the test runs
  G.steer=0;const v=Math.max(G.v,3);let nx=course.filter(o=>(!o.s||o.s==G.side)&&!o.gone&&o.k!='leaf'&&o.k!='ice'&&o.d>G.d-.6&&o.d<G.d+v*1.5).sort((a,b)=>a.d-b.d);if(!nx.length){G.steer=Math.abs(G.x)>.3?-Math.sign(G.x):0;return}
  const row=nx.filter(o=>o.d<nx[0].d+1.6),o=nx[0],walls=row.filter(o=>KINDS[o.k].top>2);
@@ -1057,13 +1075,13 @@ function tick(dt){G.t+=dt;const g=G,running=g.mode=='run'||g.mode=='title';
  if(g.mode=='title'&&g.d>98){g.d=30}
  if(g.mode=='clear'){roam(dt);return}
  const li=legAt(g.d),leg=LEGS[li];
- if(g.mode=='run'&&li!=g.leg){g.leg=li;if(li==5){if(g.left<3){g.left=3;hud()}say('The last field. If the lantern goes out here, you must start again.',4.5)}else if(li==4){ui();say(`Night. From here each stumble dims the lantern, and ${STUMBLES} put it out.`,5)}else say(leg.name);if(li>3)snd?.rumble()}
+ if(g.mode=='run'&&li!=g.leg){g.leg=li;if(li==5)say('The last field. Hold on to your light.',4);else if(li==4){ui();say(`Night. From here each stumble dims the lantern, and ${STUMBLES} put it out.`,5)}else say(leg.name);if(li>3)snd?.rumble()}
  if(g.mode=='run'&&!g.told&&g.d>FORKS[0][0]-15&&g.d<FORKS[0][0]){g.told=1;say('Two ways. Choose, or the wind will.',3.4)}
  g.trip+=dt;g.safe-=dt;g.buf-=dt;
  if(running){if(bot)think();else g.steer=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0)}
  // speed and steering
  const homeward=g.d>END-16&&g.mode=='run';if(homeward){g.mode='home';g.endT=0}
- const target=g.mode=='home'?(g.d>END-4?2.6:4):g.mode=='out'||g.mode=='intro'&&g.it<11.6?0:leg.v*(li==0?sm(START,START+30,g.d)*.12+.88:1)*(1+QUICKEST*g.pace);if(g.mode=='run'&&g.trip>1.5)g.pace=Math.min(1,g.pace+dt/STRIDE);
+ const target=g.mode=='home'?(g.d>END-4?2.6:4):g.mode=='out'||g.mode=='intro'&&g.it<11.6?0:leg.v*(li==0?sm(START,START+30,g.d)*.05+.95:1)*(1+(leg.q||QUICKEST)*g.pace);if(g.mode=='run'&&g.trip>1.5)g.pace=Math.min(1,g.pace+dt/STRIDE);
  if(g.mode!='done')g.v=ease(g.v,target,dt,g.mode=='out'?1.6:1.5);
  // gusts: a sigh and drawn wind-lines first, then the push
  const f=forkAt(g.d),of=off(g.d);if(running&&leg.gust&&!(f>=0&&g.side==kind[f])){g.gustAt-=dt;if(g.gustAt<=0){g.gustAt=leg.gust*(f>=0&&g.side?.65:1)*(.8+.4*Math.abs(Math.sin(g.d)));g.gt=2.7}}
@@ -1074,6 +1092,7 @@ function tick(dt){G.t+=dt;const g=G,running=g.mode=='run'||g.mode=='title';
  if(!g.side&&of>1.35){const s=Math.sign(Math.abs(g.x)>.12?g.x:g.steer||-kind[Math.max(0,f)]);g.side=s;g.x-=s*of;touch.gx-=s*of;touch.x=g.x}
  if(g.side&&!of)g.side=0;
  // jump
+ if(g.buf>0&&g.y>.04&&g.mode=='run'&&hunt.now?.k=='open'&&!hunt.flee&&!hunt.hop&&hunt.u<1&&hunt.u>.42){g.buf=0;g.vy=Math.max(3.3,g.vy*.55);g.squash=.5;hunt.hop=1;hunt.now.done=1;hunt.flee=.01;hunt.from=hunter.position.clone();hunt.dir=g.wx>0?-1:1;puff(12,1.2,under());snd?.puff(1500,.3,.3);h_()}
  if(g.buf>0&&g.y<=0&&running&&g.trip>.45){g.vy=5.35;g.y=.001;g.buf=0;snd?.puff(520,.09,.22)}
  if(g.y>0){g.vy-=(g.vy>0&&!held&&!bot?21:13.6)*dt;g.y+=g.vy*dt;if(g.y<=0){g.y=0;g.vy=0;g.squash=1;puff(11,1.25);step_();snd?.puff(260,.2,.12,'lowpass')}}
  g.squash=ease(g.squash,0,dt,9);
@@ -1118,7 +1137,7 @@ function world(dt){const g=G,d=g.d,t=g.t,z=-d,W=U.uWind;U.uT.value=t;
  legs.forEach(([o,h],n)=>o.rotation.x=(1-air)*go*Math.sin(g.ph+(h?0:2.4)+(n%2)*.5)*(h?1.15:1.05)+air*(g.vy>0?(h?1.25:-1):(h?-.2:.5))+(g.mode=='out'?(h?-.5:.3)*sat(g.endT):0)+(g.mode=='clear'&&g.hold>=0?(h?.5*g.tug:1.05-.3*g.tug):0));
  fir.rotation.z=-1.12+.05*Math.sin(t*2.1)-W.value*.12+.03*Math.sin(g.ph)*go+g.gust*.1*Math.sin(t*19);
  // camera
- const thin=innerWidth<innerHeight,mid=g.side*off(d),ahead=g.side*off(d+7);g.cc=ease(g.cc,mid,dt||.016,4);g.ca=ease(g.ca||0,ahead,dt||.016,3.5);const rel=X-g.cc,cx=g.cc+rel*(thin?.92:.62)+.16;cam.position.set(cx,H(g.cc,z+3.4)*.6+1.95+g.y*.12,z+4.05);world.look??=new T.Vector3;world.look.set(g.ca+rel*(thin?.95:.66)+(thin?.2:.04),H(g.ca,z-5)*.6+.22+g.y*.12+.62*tw,z-4.5);
+ const thin=innerWidth<innerHeight,mid=g.side*off(d),ahead=g.side*off(d+7);g.cc=ease(g.cc,mid,dt||.016,4);g.ca=ease(g.ca||0,ahead,dt||.016,3.5);const rel=X-g.cc,cx=g.cc+rel*(thin?.92:.62)+.16;cam.position.set(cx,H(g.cc,z+3.4)*.6+1.95+g.y*.12+Math.max(0,g.y-.9)*.75,z+4.05);world.look??=new T.Vector3;world.look.set(g.ca+rel*(thin?.95:.66)+(thin?.2:.04),H(g.ca,z-5)*.6+.22+g.y*.12+Math.max(0,g.y-.9)*.75+.62*tw,z-4.5);
  if(g.mode=='home'||g.mode=='done'){const e=sm(END-9,END+3.7,d)*.45+(g.mode=='done'?sm(0,4.6,g.endT)*.55:0),p=home.position,nw=innerWidth<innerHeight;cam.position.lerp(new T.Vector3(p.x+.08,p.y+1.02,p.z+(nw?5.1:4.12)),e);world.look.lerp(new T.Vector3(p.x-.02,p.y+(nw?.62:.8),p.z+1),e)}
  let deep=null;if(g.mode=='clear'){const Z=g.clr==2?FOLD:g.clr?SQUARE:GLADE;deep=-Z.at+(g.clr?14:8.5);const k=sm(0,2.2,g.cp==0?g.ct:9),f_=g.clr?(g.cp<2?[SQUARE.vx,-SQUARE.vd]:g.cp==2?[SQUARE.cx,-SQUARE.cd]:g.cp==3?[SQUARE.cx,-SQUARE.cd]:[SQUARE.px,-SQUARE.pd]):null,ix=f_?f_[0]:g.cp==2?GLADE.px:GLADE.tx,iz=f_?f_[1]:g.cp==2?-GLADE.pd:-GLADE.td,tr_=raid.eye=ease(raid.eye||0,!g.clr&&raid.tree&&(raid.ph=='come'||raid.ph=='seize'||raid.ph=='flee')?1:0,dt||.016,2.2),fo=g.clr&&thin?(g.cp==2?.12:.36):.5,Fx=lerp(X,lerp(ix,GLADE.px,tr_),fo)-(thin?0:.25),Fz=lerp(z,lerp(iz,-GLADE.pd,tr_),fo)+(thin?.1:.35),a=(g.clr?.42:1.08-(thin?.68:.12)*tr_)+.08*Math.sin(t*.17),rz=raid.wide=ease(raid.wide||0,!g.clr&&(raid.ph=='come'||raid.ph=='seize'||raid.ph=='flee')?1:0,dt||.016,1.8),D=(thin?7.6:5.2)+(g.clr?.9:2.3*rz+(thin?1.6:.3)*tr_);let cx=Fx+Math.sin(a)*D,cz=Fz+Math.cos(a)*D;
   const q=Math.hypot(cx,cz+Z.at),m=g.clr?13:(thin?7.7:5.7)+1.9*rz+(thin?1:.2)*tr_;if(q>m){cx*=m/q;cz=-Z.at+(cz+Z.at)*m/q}if(!g.clr){const sx=cx,sz=cz+Z.at;for(let k=1;k>.5;k-=.03){cx=sx*k;cz=-Z.at+sz*k;const vx=Fx-cx,vz=Fz-cz,vv=vx*vx+vz*vz;if(trunks.every(([x,z])=>{const u=sat(((x-cx)*vx+(z-cz)*vz)/vv);return Math.hypot(x-cx,z-cz)>1.3&&(u>.55||Math.hypot(x-cx-vx*u,z-cz-vz*u)>.75)}))break}}
@@ -1155,8 +1174,8 @@ sky.position.copy(cam.position);ground.position.set(g.cc,0,U.uCamZ.value);far.po
 function hud(){$('hud').innerHTML=Array.from({length:STUMBLES},(_,i)=>`<svg viewBox="0 0 17 26" class="${i<G.left?'':'o'}"><path d="M8.5 2C10 8 15 11 15 17.500A6.500 6.500 0 0 1 2 17.500C2 13 6.500 11 8.500 2Z"/></svg>`).join('');$('hud').setAttribute('aria-label',`Lantern: ${G.left} of ${STUMBLES}`)}
 function ui(){const c=$('card'),m=paused?'paused':G.mode,touchy=matchMedia('(pointer:coarse)').matches;hud();$('hud').hidden=!['run','out','paused','clear'].includes(m)||!dark_();$('pause').hidden=!['run','paused','intro','clear'].includes(m);$('pause').textContent=m=='intro'?'Skip':paused?'Carry on':'Pause';
  const S={
- title:`<h1>A tree for home</h1><p>You have found the right one. Now you have to get it across the fields before the light goes.</p><p>${touchy?'Drag to steer, tap to jump.':'Steer with the left and right arrows, jump with space.'} Where the path divides, choose, or the wind will choose for you.</p><button class="main" data-a="0">Set off</button>`,
- out:G.d>=LEGS[5].at?`<h1>So close to home</h1><p>The storm has taken the last of the light. There is nothing for it but to go back to the wood.</p><button class="main" data-a="0">Start again</button>`:`<h1>The lantern has gone out</h1><p>You tuck the tree under a hedge and wait until you can light it again.</p><button class="main" data-c="1">Light it and carry on</button><button data-a="0">Start from the wood</button>`,
+ title:`<h1>A Creature Was Stirring</h1><p>You have found the right tree. Now you have to get it home across the fields before the light goes.</p><p>${touchy?'Drag to steer, tap to jump.':'Steer with the left and right arrows, jump with space.'} Where the path divides, choose, or the wind will choose for you.</p><button class="main" data-a="0">Set off</button>`,
+ out:G.helped3?`<h1>So close to home</h1><p>The storm has taken the last of your light. You feel your way back to the reindeer, and wait there until you can light it again.</p><button class="main" data-c="1">Light it and try again</button><button data-a="0">Start from the wood</button>`:`<h1>The lantern has gone out</h1><p>You tuck the tree under a hedge and wait until you can light it again.</p><button class="main" data-c="1">Light it and carry on</button><button data-a="0">Start from the wood</button>`,
  paused:'<h1>Resting</h1><button class="main" data-r="1">Carry on</button>',
  done:'<h1>Home.<br>Merry Christmas</h1><button class="main" data-a="0">Make the journey again</button>'}[m];
  c.hidden=!S;c.className=m;if(S){c.innerHTML=S;$('line').classList.remove('on');if(m!='title')c.querySelector('button').focus({preventScroll:true})}}
