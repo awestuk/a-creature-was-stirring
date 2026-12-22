@@ -2,11 +2,11 @@
 
 **[Play it here](https://awestuk.github.io/a-creature-was-stirring/)**
 
-![A field mouse in a red scarf carries a little fir tree through a town lit for Christmas, past a large grey cat, towards a clocktower.](preview.jpg)
+![A field mouse in a red scarf carries a little fir tree on his back through a snowy wood, past red toadstools, with a lantern glowing at his side.](preview.jpg)
 
 A small 3D Christmas game for the browser. A field mouse in a red scarf has found the right tree, and now he has to carry it home across the winter fields before the light goes.
 
-It is drawn like an old book illustration: a hand-tinted plate by day, soaking into lantern-lit scraperboard at night. A journey takes about four minutes, through a wood, a lamplit town and open fields, and the weather gets worse nearly all the way.
+It is drawn like an old book illustration: a hand-tinted plate by day, soaking into lantern-lit scraperboard at night. A journey takes about four minutes, through a deep wood and out across open fields, and the weather gets worse nearly all the way.
 
 ## Play
 
@@ -25,7 +25,7 @@ Then go to <http://localhost:8000>. It needs an internet connection, because thr
 | Pause | P or Esc | Pause button |
 | Sound | M | Sound button |
 
-In a clearing he stops and can walk in any direction: arrows, WASD or drag to walk, Space or a tap to take hold of something, or to jump when there is nothing in reach. If the hawk comes, jump close to it to frighten it off. In the town, watch your tree. Out in the dark, follow what your lantern shows you.
+In a clearing he stops and can walk in any direction: arrows, WASD or drag to walk, Space or a tap to take hold of something, or to jump when there is nothing in reach. If the hawk comes, jump close to it to frighten it off. Out in the dark, follow what your lantern shows you.
 
 By day a stumble only slows him down. Once night falls, his lantern lasts five. If a hawk or an owl comes, get under cover, or jump and jump again in the air to startle it when there is none. Where the path divides, choose a way, or the wind will choose for you.
 
