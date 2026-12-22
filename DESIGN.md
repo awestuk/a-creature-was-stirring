@@ -43,6 +43,7 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 
 ## Home
 - A furnished room seen through the open door, with three mice waiting. He goes in, the tree comes off his back and is lit, and the carol plays. The candles and the hearth warm the room (`uCosy`), the little ones chase each other about in front of him, and his lantern goes out. After a good look the view draws back into the snow and the door swings shut (`home.door`), with "Merry Christmas" lettered on it. There is no score.
+- Then the storm clears to stars and everyone he helped comes quietly to the door (`guests`): the vole choir with a parcel, the little vole with her candle, the reindeer and her calf, and last the robin, who settles on the antlers. Something small crosses the moon, once.
 
 ## Words
 - Captions and cards speak to the player as "you". The robin and the vole are "she".
@@ -82,7 +83,7 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 - The church tolls every so often on the way: three slow strokes far off, a single softer one near the town, and none in the streets (`toll`). Wind and choir dip a little under each stroke.
 - Effects and music are files in `audio` (`BANK`, `LOOPS`), several takes of most, never played quite the same twice (`snd.play`). Each still has its version made in code, which plays if the file has not loaded (`snd.fx`).
 - The music is orchestral, festive and driving, a little fuller and brighter for each friend helped. It gives way to the choir in the town, drops when something hunts him, and stops for the carol at home (`mix`).
-- The carol is the real tune, played on single recorded notes: music box, celesta, strings and cello. It carries on, muffled, once the door is shut.
+- The closing carol is a new tune for a small wordless choir over strings and harp (`homecarol`). It starts as he reaches the house, is muffled once the door is shut, and comes clear again as his friends gather outside.
 - On the last field the same tune comes back faster, lower and more dangerous (`snd.storm`, `music-night.mp3`, made from the journey piece), swells towards the oak and falls away at the door. The church bell tolls behind him all the way across, one slow stroke at a time, and the wind and music dip under each.
 - The clock strikes twice, softly, as he enters the square. It stays dusk until he leaves the last houses, and night falls there.
 - The houses shelter him, so the storm drops there and returns beyond the last lamp.

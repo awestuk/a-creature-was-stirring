@@ -39,4 +39,4 @@ The live page counts how many journeys are begun and how many reach home, using 
 
 ## License
 
-[MIT](LICENSE) for the code. The files in `audio` were generated with [ElevenLabs](https://elevenlabs.io) for this game and are not covered by the MIT license; their use is subject to ElevenLabs' terms. The game loads [three.js](https://threejs.org) (MIT) and the Old Standard TT typeface (SIL Open Font License). The closing tune is the opening of Gustav Holst's 1906 setting of "In the Bleak Midwinter". The carol in the town square is the traditional "God Rest Ye Merry, Gentlemen".
+[MIT](LICENSE) for the code. The files in `audio` were generated with [ElevenLabs](https://elevenlabs.io) for this game and are not covered by the MIT license; their use is subject to ElevenLabs' terms. The game loads [three.js](https://threejs.org) (MIT) and the Old Standard TT typeface (SIL Open Font License). The carol in the town square is the traditional "God Rest Ye Merry, Gentlemen".
