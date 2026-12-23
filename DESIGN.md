@@ -39,7 +39,7 @@ A field mouse carries a small fir home across winter fields. Earnest, natural an
 - The shadow finds him, follows him, then commits. Being caught is one stumble.
 - Each shelter is closed at the sides and dark inside, with one pale round mouth facing him and a trodden track leading in (`dock`, `log`, `trod`).
 - Three kinds, dealt afresh each journey (`setHunts`): a tunnel of dock leaves, a hollow log, or open ground with nowhere to hide. By day there is one of each in any order, and at night two different ones.
-- On open ground a second jump in mid-air startles it away. Sidestepping once it commits works everywhere, and on open ground it commits sooner to leave time.
+- He can jump again in mid-air anywhere (`again`). On open ground that startles it away. Sidestepping once it commits works everywhere, and on open ground it commits sooner to leave time.
 
 ## Home
 - A furnished room seen through the open door, with three mice waiting. He goes in, the tree comes off his back and is lit, and the carol plays. The candles and the hearth warm the room (`uCosy`), the little ones chase each other about in front of him, and his lantern goes out. After a good look the view draws back into the snow and the door swings shut (`home.door`), with "Merry Christmas" lettered on it. There is no score.

@@ -771,8 +771,8 @@ const covered=h=>h.k!='open'&&Math.abs(G.x-h.c*1.02)<.72;
 const h_=()=>{hunt.now.owl?snd?.hoot():snd?.cry(1);snd?.puff(700,.35,.35);if(!hunt.told3){hunt.told3=1;say('That startled it.',2.4)}};
 function stalk(dt){const g=G;let h=hunt.now;
  if(!h&&g.mode=='run'){h=HUNTS.find(h=>!h.done&&g.d>h.at-RUNUP&&g.d<h.at-8);if(h){hunt.now=h;hunt.x=g.x+6;hunt.lock=0;hunt.beat=0;hunt.cry=0;h.owl?snd?.hoot():snd?.cry();hunt.flee=0;hunt.hop=0;const who=h.owl?'An owl':'A hawk',key=h.k+(h.owl||0),T_=tapping();
-  if(h.k=='open')say(hunt.told2?`${who}, and nowhere to hide.`:`${who}, and nowhere to hide. ${T_?'Tap to jump, and again in the air,':'Jump, and again in the air,'} to startle it.`,hunt.told2?3:4.6),hunt.told2=1;
-  else if(!hunt[key]){say(h.k=='log'?`${who}. Get into the hollow log, or clear of its shadow.`:`${who}. Get under the leaves, or clear of its shadow.`,4.2);hunt[key]=1}}}
+  if(h.k=='open')say(`${who}! Jump twice to scare it off.`,4);
+  else if(!hunt[key]){say(h.k=='log'?`${who}! Hide in the hollow log.`:`${who}! Hide under the leaves.`,4.2);hunt[key]=1}}}
  if(!h){U.uHawk.value.w=0;hunter.visible=false;return}
  const u=hunt.u=(g.d-(h.at-RUNUP))/RUNUP;if(g.mode!='run'&&u<1){hunt.now=null;h.done=1;return}
  // startled: it throws itself back, up and away
@@ -833,14 +833,15 @@ const raid={ph:'off',t:0,n:0,x:0,z:0,tree:0,lift:0,msg:''};
 function raidReset(){Object.assign(raid,{ph:'off',t:0,n:0,tree:0,lift:0,msg:'',see:0,a:0});if(!hunt.now){hunter.visible=false;U.uHawk.value.w=0}}
 const dark_=()=>!!G.helped;   // from the robin's rescue on, stumbles cost light
 const dim=n=>{if(!dark_())return;G.left=Math.max(1,G.left-n);hud()};
-function hop(){if(G.y<=0){G.vy=4.9;G.y=.001;snd?.puff(520,.09,.22);puff(6,.8)}}
+const again=()=>{G.air2=1;G.buf=0;G.vy=Math.max(3.7,G.vy+1);G.squash=.5;snd?.puff(760,.08,.2)};
+function hop(){if(G.y>.04&&!G.air2){again();puff(4,.6);return}if(G.y<=0){G.air2=0;G.vy=4.9;G.y=.001;snd?.puff(520,.09,.22);puff(6,.8)}}
 function shoo(){raid.ph='flee';raid.t=0;raid.fx=raid.x-G.wx||.3;raid.msg='';raid.lift0=raid.lift;puff(10,1.3,'snow',raid.x);snd?.cry(1);snd?.puff(900,.35,.3)}
 function hawkRaid(dt,px,pz){const g=G,r=raid;r.t+=dt;const TX=GLADE.px,TZ=-GLADE.pd,cx=0,cz=-GLADE.at,busy=r.ph=='come'||r.ph=='seize';
  if(r.ph=='off'){if(g.cp==1&&(g.ct>7||strands.some(s=>s.out))){r.ph='wait';r.t=0;r.gap=2.2;r.x=4;r.z=cz-3;r.a=.6;snd?.cry()}}
  else if(r.ph=='wait'){r.a+=dt*.9;r.x=ease(r.x,cx+Math.sin(r.a)*4.4,dt,2);r.z=ease(r.z,cz+Math.cos(r.a)*3.6,dt,2);
   if(g.cp!=1){r.ph='leave';r.t=0}else if(r.t>r.gap){r.tree=r.n%3!=0;r.ph='come';r.t=0;r.len=(r.n<2?3.1:2.6)+(r.tree?.8:0);r.n++;r.beat=0;snd?.cry(1)}}
  else if(r.ph=='come'){const u=r.t/r.len,tx=r.tree?TX:px,tz=r.tree?TZ:pz;r.x=ease(r.x,tx,dt,u<.5?2.2:6);r.z=ease(r.z,tz,dt,u<.5?2.2:6);r.beat-=dt;if(r.beat<0){r.beat=lerp(.6,.28,u);snd?.tone(56,.16,.16);snd?.tone(50,.11,.16,.13)}
-  r.msg=r.tree?(tapping()?'It wants the tree! Get close, then tap to jump.':'It wants the tree! Get close, then jump.'):(tapping()?'The hawk! Tap to jump at it.':'The hawk! Jump at it.');
+  r.msg=r.tree?'It wants the tree! Run over and jump at it.':'The hawk! Jump at it.';
   if(g.cp!=1){shoo()}
   else if(u>=1){if(r.tree){r.ph='seize';r.t=0;r.msg='It has the tree! Jump for it!';snd?.stoop();puff(12,1.2,'snow',TX)}
    else{g.hold=-1;g.trip=0;g.kx=(px-GLADE.tx)*1.6;g.kz=(pz+GLADE.td)*1.6;dim(1);puff(16,1.6);snd?.fx('thump',.6,190,.5,.35,'lowpass');snd?.tone(82,.22,.25);shoo()}}}
@@ -885,7 +886,7 @@ function roam(dt){const g=G;if(g.lost==2)return;if(g.clr)return g.clr==2?search(
  const sp_=Math.hypot(g.sx,g.sz);g.v=sp_;g.vx=g.wv=0;if(s){g.h+=wrapA(Math.atan2(-(GLADE.tx-px),-(tz-pz))-g.h)*Math.min(1,dt*9)}else if(sp_>.25)g.h+=wrapA(Math.atan2(-g.sx,-g.sz)-g.h)*Math.min(1,dt*9);
  const was=Math.floor(g.ph/6.2832);g.ph+=dt*sp_*(s?-3.4:2.7);if(Math.floor(g.ph/6.2832)!=was&&sp_>.4&&g.y<=0){step_();snd?.puff(420,.05,.07)}
  g.x=g.wx=px;g.d=-pz;
- if(g.lost==2);else if(g.lost)prompt('It has taken your tree.');else if(raid.msg&&(raid.ph=='come'||raid.ph=='seize'))prompt(raid.msg);else if(g.cp==1&&g.ct>2.2){const T_=tapping();prompt(s?'Now pull away.':near>=0?T_?'Tap to take hold.':'Space to take hold.':strands.some(s=>s.out)?`${['','One','Two','Three','Four','Five'][strands.filter(s=>!s.out).length]} more to pull away.`:T_?'Drag to walk to a loose bramble.':'Walk to a loose bramble with the arrows.')}
+ if(g.lost==2);else if(g.lost)prompt('It has taken your tree.');else if(raid.msg&&(raid.ph=='come'||raid.ph=='seize'))prompt(raid.msg);else if(g.cp==1&&g.ct>2.2){const T_=tapping();prompt(s?(T_?'Slide away to pull it loose.':'Walk away to pull it loose.'):near>=0?T_?'Tap to take hold.':'Space to take hold.':strands.some(s=>s.out)?`${['','One','Two','Three','Four','Five'][strands.filter(s=>!s.out).length]} more to pull away.`:T_?'Slide to walk to a loose bramble.':'Walk to a loose bramble with the arrows.')}
  g.bell-=dt;if(g.cp<2&&g.bell<0){g.bell=3.4;snd?.chirp()}
  // tree on his back again, and away
  if(g.cp==2&&!g.lost&&g.ct>1.2&&raid.lift<=0&&raid.ph!='seize'&&Math.hypot(px-GLADE.px,pz+GLADE.pd)<.78){planted.visible=false;fir.visible=lan.visible=true;g.helped=1;g.squash=1;puff(12,1);snd?.fx('rustle',0.3,520,.25,.2);snd?.bell(.03);Object.assign(g,{mode:'run',v:1.4,safe:2.5,trip:9,gustAt:6,buf:0,steer:0,bell:12,from:[cam.position.clone(),world.look.clone()],bl:0,blT:2.4});prompt.s=null;ui();say('She will remember.',3.4)}
@@ -1050,7 +1051,7 @@ function kindness(dt){const g=G,Q=SQUARE;g.ct+=dt;g.trip+=dt;g.safe=1;g.late=Mat
  if(bot){const go=(x,z)=>{const a=x-px,b=z-pz,q=Math.hypot(a,b)||1;wx=a/q;wz=b/q};wx=wz=0;if(g.cp==1){if(dv()>1)go(vole.x,vole.z);else g.act=1}else if(g.cp==2){if(gale.ph!='calm'){const[x,z]=upwind(),q=Math.hypot(x-px,z-pz);if(q>.25&&!(gale.ph=='rise'&&gale.t<.5)){const ca=Math.atan2(px-vole.x,pz-vole.z),da=wrapA(gale.a+Math.PI-ca);if(Math.abs(da)>.5){const n=ca+Math.sign(da)*.6;go(vole.x+Math.sin(n)*1.05,vole.z+Math.cos(n)*1.05)}else go(x,z)}}else if(dv()<1.7)go(Q.cx,-Q.cd)}else if(g.cp==4){go(thief.x,thief.z);for(const h of HIDES){const a=h.x-px,c=-h.d-pz;if(Math.hypot(a,c)<1.5&&a*wx+c*wz>0){const s=1,x=wx;wx=wx*.4-wz*s*-.9;wz=wz*.4+x*s*-.9}}}else if(g.cp==5&&g.ct>2.6)g.act=1}
  if(g.cp==5||g.cp==6){wx=wz=0;if(g.cp==5){px=ease(px,thief.ox+thief.sd*1.05,dt,4);pz=ease(pz,thief.oz+.25,dt,4);g.sx=g.sz=0}}if(g.cp==7){const a=.3-px,b=-688-pz,q=Math.hypot(a,b)||1;wx=a/q*.9;wz=b/q*.9;if(g.ct>4)px=ease(px,0,dt,3)}
  if(g.cp==0){wx=0;wz=-sat((Q.pd-.3-g.d)*1.2);if(g.ct>2){g.cp=1;g.ct=0;planted.visible=true;g.set=g.t;fir.visible=false;puff(14,.9,'snow',Q.px,0,-(Q.pd-g.d));snd?.fx('thump',0.35,420,.3,.18,'lowpass');g.squash=1}}
- if(g.cp==1){const close=dv()<1.35,T_=tapping();if(g.ct>1.2)prompt(gale.out&&!close?'Her candle has blown out. Go and light it again.':close?T_?'Tap to share your flame.':'Space to share your flame.':T_?'Drag to walk to her.':'Walk to her with the arrows.');if(g.act&&close&&!g.shared){g.shared=g.t;g.squash=.6;prompt('A flame shared is no smaller.');snd?.fx('match',0.4,1800,.12,.3)}
+ if(g.cp==1){const close=dv()<1.35,T_=tapping();if(g.ct>1.2)prompt(gale.out&&!close?'Her candle has blown out. Go and light it again.':close?T_?'Tap to share your flame.':'Space to share your flame.':T_?'Slide to walk to her.':'Walk to her with the arrows.');if(g.act&&close&&!g.shared){g.shared=g.t;g.squash=.6;prompt('A flame shared is no smaller.');snd?.fx('match',0.4,1800,.12,.3)}
   if(g.shared&&g.t-g.shared>1){vole.lit=true;vole.hop=1;g.shared=0;g.cp=2;g.ct=gale.out?3:0;Object.assign(gale,{ph:'calm',t:.4});snd?.tone(880,.07,1.2);snd?.tone(1318,.05,1.4,.12);snd?.chirp()}}
  else if(g.cp==2){if(gale.ph!='calm')prompt('The wind is blowing out her candle! Stand in the way');else if(g.ct>1.2)prompt(dv()>2.8?'Wait for her. She has little legs.':'Walk her back to the choir.');blow(dt,px,pz);if(g.cp==2&&gale.ph=='calm'&&dc<2.1&&Math.hypot(vole.x-Q.cx,vole.z+Q.cd)<3){g.cp=3;g.ct=0;vole.hop=1;prompt('The choir is whole again.')}}
  else if(g.cp==3){if(planted.visible&&g.ct>.9)steal();if(g.ct>2.6&&g.ct<5.2)prompt('Fetch the tree.');if(g.ct>5.6){g.cp=4;g.ct=0;snd?.puff(300,.2,.3,'lowpass')}}
@@ -1215,7 +1216,7 @@ function search(dt){const g=G,Q=FOLD,f=flock,T_=tapping();g.ct+=dt;g.trip+=dt;g.
  if(g.cp==0){f.w=0;wx=0;wz=-sat((Q.pd-.4-g.d)*1.2);if(g.ct>2){g.cp=1;g.ct=0;planted.visible=true;g.set=g.t;fir.visible=false;puff(14,.9,'snow',Q.px,0,-(Q.pd-g.d));snd?.fx('thump',0.35,420,.3,.18,'lowpass');g.squash=1}}
  // searching: her tracks come up in his light, and stay found
  if(g.cp==1){let h=-1,q=1.75;humps.forEach((m,i)=>{const a=Math.hypot(m.x-px,m.z-pz);if(a<q&&m.want>.3){q=a;h=i}});if(h==f.i&&!f.seen){f.seen=1;calf.hop=.6;call(calf.x,calf.z,0,1.2)}
-  if(g.ct>1)prompt(h>=0?f.dig&&h==f.i?'Keep digging.':h==f.i?T_?'There she is. Tap to dig.':'There she is. Space to dig.':T_?'Tap to dig.':'Space to dig.':f.empty>g.t?'Only snow. Look for her tracks.':T_?'Drag to follow her tracks from her mother. They show in your light.':'Follow her tracks from her mother. They show in your light.');
+  if(g.ct>1)prompt(h>=0?f.dig&&h==f.i?'Keep digging.':h==f.i?T_?'There she is. Tap to dig.':'There she is. Space to dig.':T_?'Tap to dig.':'Space to dig.':f.empty>g.t?'Only snow. Look for her tracks.':T_?'Slide to follow her tracks from her mother. They show in your light.':'Follow her tracks from her mother. They show in your light.');
   if(g.act){if(h<0)hop();else{const m=humps[h];g.squash=.9;g.dug=g.t;puff(14,1.2,'snow',m.x,.4,pz-m.z);snd?.fx('dig',0.45,1300,.3,.16);snd?.puff(380,.25,.12,'lowpass');g.h=Math.atan2(-(m.x-px),-(m.z-pz));if(h!=f.i){m.want=.2;f.empty=g.t+2.6}else{f.dig++;m.want=1-f.dig*.19;calf.hop=.35;if(f.dig>=4){m.want=.25;g.cp=5;g.ct=0;f.t=0;f.ph='on';f.wa=null;calf.up=1;calf.hop=1;puff(18,1.6,'snow',m.x,.5,pz-m.z);call(calf.x,calf.z,0,1.4)}}}}}
  // she is wound up in a string of dead lights: run round her, the right way, and it comes away
  else if(g.cp==5){const a=Math.atan2(px-calf.x,pz-calf.z);if(f.wa!=null&&dl()<3.4){const da=wrapA(a-f.wa)*f.wd;f.wrong=Math.max(0,f.wrong*(1-dt*.8)-da*1.2);const was_=Math.floor(f.wind/1.6);f.wind=Math.max(0,Math.min(f.W,f.wind-da));if(Math.floor(f.wind/1.6)<was_){calf.hop=.25;snd?.play('jingle',.1);snd?.fx('rustle',.1,900,.14,.1)}}f.wa=a;if(g.act)hop();
@@ -1532,8 +1533,9 @@ function tick(dt){G.t+=dt;const g=G,running=g.mode=='run'||g.mode=='title';
  if(!g.side&&of>1.35){const s=Math.sign(Math.abs(g.x)>.12?g.x:g.steer||-kind[Math.max(0,f)]);g.side=s;g.x-=s*of;touch.gx-=s*of;touch.x=g.x}
  if(g.side&&!of)g.side=0;
  // jump
- if(g.buf>0&&g.y>.04&&g.mode=='run'&&hunt.now?.k=='open'&&!hunt.flee&&!hunt.hop&&hunt.u<1&&hunt.u>.42){g.buf=0;g.vy=Math.max(3.3,g.vy*.55);g.squash=.5;hunt.hop=1;hunt.now.done=1;hunt.flee=.01;hunt.from=hunter.position.clone();hunt.dir=g.wx>0?-1:1;puff(12,1.2,under());snd?.puff(1500,.3,.3);h_()}
- if(g.buf>0&&g.y<=0&&running&&g.trip>.45){g.vy=5.35;g.y=.001;g.buf=0;snd?.puff(520,.09,.22)}
+ if(g.buf>0&&g.y>.04&&g.mode=='run'&&hunt.now?.k=='open'&&!hunt.flee&&!hunt.hop&&!g.air2&&hunt.u<1&&hunt.u>.2){again();hunt.hop=1;hunt.now.done=1;hunt.flee=.01;hunt.from=hunter.position.clone();hunt.dir=g.wx>0?-1:1;puff(12,1.2,under());snd?.puff(1500,.3,.3);h_()}
+ if(g.buf>0&&g.y>.04&&running&&!g.air2&&!(g.vy<0&&g.y<.35)){again();puff(5,.7,under())}
+ if(g.buf>0&&g.y<=0&&running&&g.trip>.45){g.air2=0;g.vy=5.35;g.y=.001;g.buf=0;snd?.puff(520,.09,.22)}
  if(g.y>0){g.vy-=(g.vy>0&&!held&&!bot?21:13.6)*dt;g.y+=g.vy*dt;if(g.y<=0){g.y=0;g.vy=0;g.squash=1;puff(11,1.25);step_();snd?.puff(260,.2,.12,'lowpass')}}
  g.squash=ease(g.squash,0,dt,9);
  g.d+=g.v*dt;const was=Math.floor(g.ph/6.2832);g.ph+=dt*g.v*1.95;
@@ -1632,7 +1634,7 @@ const KEYS=(()=>{const k=(x,y,w,r)=>`<rect x="${x}" y="${y}" width="${w}" height
 function ui_(){const c=$('card'),m=paused?'paused':G.lost==2?'lost':G.mode,touchy=matchMedia('(pointer:coarse)').matches;hud();$('hud').hidden=!['run','out','paused','clear'].includes(m)||!dark_();$('pause').hidden=!['run','paused','intro','clear'].includes(m);$('pause').textContent=m=='intro'?'Skip':paused?'Carry on':'Pause';
  const S={
  title:`<h1>A Creature Was Stirring</h1><p>You’ve found the tree.<br>Now to get it home.</p><button class="main" data-a="0">Set off</button><button data-h="1">Controls</button>`,
- controls:`<h1>Controls</h1>${touchy?THUMB:KEYS}<p>${touchy?'One thumb is all you need. Keep it on the screen, slide it left or right to steer, and flick it up to jump.':'Steer with the left and right arrows. Jump with space or the up arrow.'}</p><p>Jump again in the air to go higher. In the clearings, ${touchy?'slide any way to walk, and tap to jump':'all four arrows walk, and space jumps'}.</p><button class="main" data-h="0">Back</button>`,
+ controls:`<h1>Controls</h1>${touchy?THUMB:KEYS}<p>${touchy?'Slide one thumb left or right to steer. Flick it up to jump, and again in the air to jump higher.':'Steer with the left and right arrows. Jump with space or the up arrow, and again in the air to jump higher.'}</p><button class="main" data-h="0">Back</button>`,
  out:G.helped3?`<h1>So close to home</h1><p>The storm has taken the last of your light. You feel your way back to the reindeer, and wait there until you can light it again.</p><button class="main" data-c="1">Light it and try again</button><button data-a="0">Start from the wood</button>`:`<h1>The lantern has gone out</h1><p>You feel your way back to ${{edge:'the edge of the town',square:'the square, where the carol singers are',robin:'where you freed the robin'}[backTo()]}, and wait there until you can light it again.</p><button class="main" data-c="1">Light it and try again</button><button data-a="0">Start from the wood</button>`,
  lost:'<h1>The hawk has your tree</h1><p>There is nothing for it but to go back and find another. When it comes again, jump at it before it can fly off.</p><button class="main" data-a="0">Start again</button>',
  paused:'<h1>Resting</h1><button class="main" data-r="1">Carry on</button><button data-h="1">Controls</button>',
@@ -1645,6 +1647,7 @@ $('pause').onclick=e=>{e.currentTarget.blur();G.mode=='intro'?skip():pause(!paus
  const show=()=>{const f=on();b.setAttribute('aria-label',f?'Leave full screen':'Full screen');b.title=b.getAttribute('aria-label');b.classList.toggle('on',f)};
  b.hidden=!(ask&&(D.fullscreenEnabled||D.webkitFullscreenEnabled));b.onclick=async e=>{e.currentTarget.blur();try{await(on()?leave.call(D):ask.call(E,{navigationUI:'hide'}))}catch{}show()};
  D.addEventListener('fullscreenchange',show);D.addEventListener('webkitfullscreenchange',show);show()}
+const flick=()=>{if(raid.ph=='come'||raid.ph=='seize')G.act=1;else if(!(G.hold>=0))hop()};
 const jump=()=>{if(G.mode=='clear'){G.act=1;return}G.buf=.16;held=true};
 addEventListener('keydown',e=>{const b=e.target.closest?.('button');if(['Space','ArrowUp','ArrowLeft','ArrowRight','ArrowDown'].includes(e.code)&&!b)e.preventDefault();if(e.repeat)return;
  if(e.code=='KeyM')return setMute(!muted);if(e.code=='KeyP'||e.code=='Escape')return pause(!paused);
@@ -1660,8 +1663,8 @@ canvas.addEventListener('pointerdown',e=>{if(G.mode=='intro'){skip();return}cons
 canvas.addEventListener('pointermove',e=>{const f=fingers.get(e.pointerId);if(!f)return;f.x=e.clientX;f.y=e.clientY;if(Math.hypot(f.x-f.x0,f.y-f.y0)>9)f.moved=true;
  // a thumb that starts to slide takes the steering from one that is only resting
  if(f.id!=touch.id){if(touch.on&&!touch.drag&&!f.spent&&Math.abs(f.x-f.x0)>9)steerBy(f,true);else{if(!f.spent&&f.fy-f.y>38){f.spent=true;if(G.mode!='clear')jump()}return}}
- if(!touch.on)return;const dx=f.x-touch.sx;if(G.mode=='clear'){const dy=f.y-touch.y0,q=Math.hypot(dx,dy);if(q>9)touch.drag=true;const k=Math.min(1,q/52)/(q||1);touch.jx=dx*k;touch.jy=-dy*k;return}
- if(Math.abs(dx)>9)touch.drag=true;{const m=1.75+(G.side?0:off(G.d));touch.x=Math.max(-m,Math.min(m,touch.gx+dx/Math.min(innerWidth,700)*5.5))}if(f.fy-f.y>38){f.fy=f.y;f.spent=true;jump()}else if(f.y>f.fy)f.fy=f.y});
+ if(!touch.on)return;const dx=f.x-touch.sx;if(G.mode=='clear'){const dy=f.y-touch.y0,q=Math.hypot(dx,dy);if(q>9)touch.drag=true;const k=Math.min(1,q/52)/(q||1);touch.jx=dx*k;touch.jy=-dy*k;const n=performance.now();if(!f.qt||n-f.qt>110||f.y>f.qy){f.qt=n;f.qy=f.y}else if(f.qy-f.y>46&&!(n-f.up<300)){f.up=n;flick()}return}
+ if(Math.abs(dx)>9)touch.drag=true;{const m=1.75+(G.side?0:off(G.d));touch.x=Math.max(-m,Math.min(m,touch.gx+dx/Math.min(innerWidth,700)*5.5))}if(f.up){if(f.y<f.fy)f.fy=f.y;else if(f.y-f.fy>10||performance.now()-f.up>260){f.up=0;f.fy=f.y}}else if(f.fy-f.y>38){f.fy=f.y;f.spent=true;f.up=performance.now();jump()}else if(f.y>f.fy)f.fy=f.y});
 const lift=(e,tap)=>{const f=fingers.get(e.pointerId);if(!f)return;fingers.delete(f.id);if(tap&&!f.moved&&!f.spent&&performance.now()-f.t<320)jump();if(f.id==touch.id){touch.on=touch.drag=false;touch.id=null;touch.jx=touch.jy=0;const n=[...fingers.values()].pop();if(n){n.spent=true;steerBy(n,false)}}};
 canvas.addEventListener('pointerup',e=>lift(e,true));canvas.addEventListener('pointercancel',e=>lift(e,false));addEventListener('blur',()=>{fingers.clear();touch.on=touch.drag=false;touch.id=null});
 
